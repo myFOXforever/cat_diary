@@ -17,4 +17,14 @@ class ImageService {
       limit: 9,
     );
   }
+
+  /// 选择单张图片，用于猫咪头像等场景。
+  Future<XFile?> pickCompressedImage() {
+    return _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 82,
+      maxWidth: 1600,
+      maxHeight: 1600,
+    );
+  }
 }

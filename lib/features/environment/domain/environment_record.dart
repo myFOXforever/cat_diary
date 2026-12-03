@@ -1,4 +1,4 @@
-enum EnvironmentSource { manual, sensor, other }
+enum EnvironmentSource { manual, sensor, weather, other }
 
 class EnvironmentRecord {
   const EnvironmentRecord({

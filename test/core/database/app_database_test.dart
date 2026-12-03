@@ -40,6 +40,8 @@ void main() {
         'mood_records',
         'environment_records',
         'media_attachments',
+        'medical_records',
+        'photo_records',
         'daily_notes',
         'reminders',
       ]),
@@ -62,10 +64,12 @@ void main() {
         'idx_mood_cat_time',
         'idx_environment_cat_time',
         'idx_media_owner',
+        'idx_medical_cat_time',
+        'idx_photo_cat_time',
       ]),
     );
 
-    expect(database.schemaVersion, 1);
+    expect(database.schemaVersion, 2);
     final foreignKeys = await database
         .customSelect('PRAGMA foreign_keys')
         .getSingle();
@@ -89,6 +93,7 @@ void main() {
     await repository.updateProfile(
       catId: cat.id,
       name: '  咪咪  ',
+      avatarPath: 'media/2026/12/avatar.jpg',
       birthday: DateTime(2021, 5, 3),
       gender: CatGender.female,
       breed: '  中华田园猫  ',
@@ -99,6 +104,7 @@ void main() {
     final updated = await repository.getPrimaryCat();
     expect(updated, isNotNull);
     expect(updated!.name, '咪咪');
+    expect(updated.avatarPath, 'media/2026/12/avatar.jpg');
     expect(updated.birthday, DateTime(2021, 5, 3));
     expect(updated.gender, CatGender.female);
     expect(updated.breed, '中华田园猫');
@@ -106,6 +112,7 @@ void main() {
     expect(updated.memo, isNull);
 
     final raw = await database.select(database.cats).getSingle();
+    expect(raw.avatarPath, 'media/2026/12/avatar.jpg');
     expect(raw.birthday, '2021-05-03');
     expect(raw.gender, 'FEMALE');
   });

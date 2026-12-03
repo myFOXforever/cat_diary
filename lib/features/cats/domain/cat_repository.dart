@@ -11,9 +11,12 @@ abstract interface class CatRepository {
   /// 首次启动时保证有一只可编辑的默认猫咪。
   Future<Cat> ensureDefaultCat();
 
+  Future<Cat> createCat(String name);
+
   Future<void> updateProfile({
     required int catId,
     required String name,
+    required String? avatarPath,
     required DateTime? birthday,
     required CatGender? gender,
     required String? breed,

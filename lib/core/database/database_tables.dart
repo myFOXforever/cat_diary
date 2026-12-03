@@ -12,6 +12,8 @@ abstract final class DatabaseTables {
     'mood_records',
     'environment_records',
     'media_attachments',
+    'medical_records',
+    'photo_records',
     'daily_notes',
     'reminders',
   ];

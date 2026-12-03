@@ -59,6 +59,7 @@ const Set<RecordType> coreRecordTypes = <RecordType>{
   RecordType.medication,
   RecordType.mood,
   RecordType.environment,
+  RecordType.photo,
 };
 
 extension RecordTypeCoreX on RecordType {

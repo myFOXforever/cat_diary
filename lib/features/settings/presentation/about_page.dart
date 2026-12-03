@@ -10,8 +10,9 @@ class AboutPage extends StatelessWidget {
     final colors = context.catColors;
     final textTheme = Theme.of(context).textTheme;
     const capabilities = <String>[
-      '7 类日常记录与图片附件',
+      '8 类日常记录与图片附件',
       '食物与药品档案，记录时快速引用',
+      '病历、独立照片记录与多猫切换',
       '猫咪档案、首页摘要与真实趋势图',
       '本地通知提醒',
       'JSON / CSV 导出与 ZIP 全量备份恢复',
@@ -55,7 +56,7 @@ class AboutPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('版本 v0.1.0', style: textTheme.titleMedium),
+                  Text('版本 v1.0.0', style: textTheme.titleMedium),
                   const SizedBox(height: 12),
                   for (final capability in capabilities)
                     Padding(

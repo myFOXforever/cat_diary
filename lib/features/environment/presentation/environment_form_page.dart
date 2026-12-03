@@ -1,3 +1,4 @@
+import 'package:cat_diary/features/environment/data/weather_service.dart';
 import 'package:cat_diary/features/environment/domain/environment_record.dart';
 import 'package:cat_diary/core/media/media_models.dart';
 import 'package:cat_diary/features/records/presentation/providers/record_providers.dart';
@@ -30,6 +31,7 @@ class _EnvironmentFormPageState extends ConsumerState<EnvironmentFormPage>
   late EnvironmentSource _source;
   late DateTime _recordedAt;
   bool _saving = false;
+  bool _loadingWeather = false;
 
   @override
   void initState() {
@@ -62,6 +64,58 @@ class _EnvironmentFormPageState extends ConsumerState<EnvironmentFormPage>
     _humidityController.dispose();
     _noteController.dispose();
     super.dispose();
+  }
+
+  Future<void> _importWeather() async {
+    if (_loadingWeather || _saving) {
+      return;
+    }
+    setState(() => _loadingWeather = true);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final weather = await ref.read(weatherServiceProvider).currentWeather();
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        if (weather.temperatureC != null) {
+          _temperatureController.text = formatRecordNumber(
+            weather.temperatureC,
+            digits: 1,
+          );
+        }
+        if (weather.humidityPct != null) {
+          _humidityController.text = formatRecordNumber(
+            weather.humidityPct,
+            digits: 1,
+          );
+        }
+        _source = EnvironmentSource.weather;
+      });
+
+      final parts = <String>[
+        if (weather.temperatureC != null)
+          '${formatRecordNumber(weather.temperatureC, digits: 1)}℃',
+        if (weather.humidityPct != null)
+          '湿度 ${formatRecordNumber(weather.humidityPct, digits: 1)}%',
+      ];
+      final locationNote = weather.approximateLocation ? '（网络大致位置）' : '';
+      messenger.showSnackBar(
+        SnackBar(content: Text('已导入天气$locationNote：${parts.join(' · ')}')),
+      );
+    } on WeatherException catch (error) {
+      if (mounted) {
+        messenger.showSnackBar(SnackBar(content: Text(error.message)));
+      }
+    } on Object {
+      if (mounted) {
+        messenger.showSnackBar(const SnackBar(content: Text('获取天气失败，请稍后再试')));
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _loadingWeather = false);
+      }
+    }
   }
 
   Future<void> _save() async {
@@ -251,10 +305,25 @@ class _EnvironmentFormPageState extends ConsumerState<EnvironmentFormPage>
               ),
               const SizedBox(height: 6),
               Text(
-                '温度和湿度至少填写一项。',
+                '温度和湿度至少填写一项，也可以使用手机定位导入当前位置的室外天气。',
                 style: textTheme.bodySmall?.copyWith(fontSize: 11),
               ),
-              const SizedBox(height: 16),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  key: const Key('environment-weather-button'),
+                  onPressed: _loadingWeather || _saving ? null : _importWeather,
+                  icon: _loadingWeather
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.cloud_outlined, size: 18),
+                  label: Text(_loadingWeather ? '正在获取天气…' : '定位导入天气'),
+                ),
+              ),
+              const SizedBox(height: 8),
               AppChoiceField<EnvironmentSource>(
                 label: '数据来源',
                 value: _source,
@@ -266,6 +335,10 @@ class _EnvironmentFormPageState extends ConsumerState<EnvironmentFormPage>
                   AppChoiceOption(
                     label: '传感器',
                     value: EnvironmentSource.sensor,
+                  ),
+                  AppChoiceOption(
+                    label: '定位天气',
+                    value: EnvironmentSource.weather,
                   ),
                   AppChoiceOption(label: '其他', value: EnvironmentSource.other),
                 ],

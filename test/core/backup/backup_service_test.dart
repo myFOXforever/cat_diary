@@ -96,4 +96,26 @@ void main() {
     expect(await restoredImage.exists(), isTrue);
     expect(await restoredImage.readAsBytes(), <int>[1, 2, 3, 4]);
   });
+
+  test('备份输出路径不可写时向上抛出错误', () async {
+    final root = await Directory.systemTemp.createTemp(
+      'cat_diary_backup_fail_',
+    );
+    final database = AppDatabase.forTesting(
+      NativeDatabase(File(p.join(root.path, 'db.sqlite'))),
+    );
+    final blocker = File(p.join(root.path, 'blocked'));
+    await blocker.writeAsString('not a directory');
+    final storage = MediaStorage(
+      rootLoader: () async => Directory(p.join(blocker.path, 'nested')),
+    );
+    addTearDown(() async {
+      await database.close();
+      await root.delete(recursive: true);
+    });
+    await DriftCatRepository(CatDao(database)).ensureDefaultCat();
+
+    final service = BackupService(database, storage);
+    await expectLater(service.createBackup(), throwsA(anything));
+  });
 }

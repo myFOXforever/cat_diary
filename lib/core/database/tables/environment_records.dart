@@ -13,7 +13,7 @@ class EnvironmentRecords extends Table {
 
   RealColumn get humidityPct => real().nullable()();
 
-  /// MANUAL / SENSOR / OTHER
+  /// MANUAL / SENSOR / WEATHER / OTHER
   TextColumn get source => text().withDefault(const Constant('MANUAL'))();
 
   IntColumn get recordedAt => integer()();

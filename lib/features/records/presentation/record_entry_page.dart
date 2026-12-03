@@ -4,6 +4,7 @@ import 'package:cat_diary/features/feeding/presentation/feeding_form_page.dart';
 import 'package:cat_diary/features/litter/presentation/litter_form_page.dart';
 import 'package:cat_diary/features/medication/presentation/medication_form_page.dart';
 import 'package:cat_diary/features/mood/presentation/mood_form_page.dart';
+import 'package:cat_diary/features/photo/presentation/photo_record_form_page.dart';
 import 'package:cat_diary/features/records/presentation/providers/record_providers.dart';
 import 'package:cat_diary/features/water/presentation/water_form_page.dart';
 import 'package:cat_diary/features/weight/presentation/weight_form_page.dart';
@@ -65,6 +66,10 @@ class RecordEntryPage extends ConsumerWidget {
         ref.watch(environmentRecordByIdProvider(recordId!)),
         (record) => EnvironmentFormPage(initialDay: day, record: record),
       ),
+      RecordType.photo => _load(
+        ref.watch(photoRecordByIdProvider(recordId!)),
+        (record) => PhotoRecordFormPage(initialDay: day, record: record),
+      ),
       _ => const _RecordProblemPage(title: '编辑记录', message: '这种记录类型还没有开放。'),
     };
   }
@@ -78,6 +83,7 @@ class RecordEntryPage extends ConsumerWidget {
       RecordType.medication => MedicationFormPage(initialDay: day),
       RecordType.mood => MoodFormPage(initialDay: day),
       RecordType.environment => EnvironmentFormPage(initialDay: day),
+      RecordType.photo => PhotoRecordFormPage(initialDay: day),
       _ => const _RecordProblemPage(title: '添加记录', message: '这种记录类型还没有开放。'),
     };
   }

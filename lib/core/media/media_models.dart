@@ -6,6 +6,8 @@ enum MediaOwnerType {
   medication,
   mood,
   environment,
+  medical,
+  photo,
   daily;
 
   String get databaseValue => name.toUpperCase();

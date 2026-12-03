@@ -1,10 +1,15 @@
+import 'dart:io';
+
 import 'package:cat_diary/app/theme/app_colors.dart';
+import 'package:cat_diary/core/media/media_providers.dart';
 import 'package:cat_diary/core/utils/app_dates.dart';
 import 'package:cat_diary/features/cats/domain/cat.dart';
 import 'package:cat_diary/features/cats/presentation/providers/cat_providers.dart';
+import 'package:cat_diary/features/cats/presentation/widgets/cat_avatar.dart';
 import 'package:cat_diary/shared/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CatProfileEditPage extends ConsumerWidget {
@@ -91,12 +96,15 @@ class _CatProfileFormState extends ConsumerState<CatProfileForm> {
   late DateTime? _birthday;
   late CatGender? _gender;
   late bool? _neutered;
+  late String? _avatarPath;
+  XFile? _pendingAvatar;
   bool _saving = false;
 
   @override
   void initState() {
     super.initState();
     _nameController = TextEditingController(text: widget.cat.name);
+    _avatarPath = widget.cat.avatarPath;
     _birthday = widget.cat.birthday;
     _birthdayController = TextEditingController(
       text: _birthday == null ? '' : AppDates.shortDayLabel(_birthday!),
@@ -133,11 +141,22 @@ class _CatProfileFormState extends ConsumerState<CatProfileForm> {
     });
   }
 
-  void _clearBirthday() {
-    setState(() {
-      _birthday = null;
-      _birthdayController.clear();
-    });
+  Future<void> _pickAvatar() async {
+    if (_saving) {
+      return;
+    }
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final image = await ref.read(imageServiceProvider).pickCompressedImage();
+      if (image == null || !mounted) {
+        return;
+      }
+      setState(() => _pendingAvatar = image);
+    } on Object {
+      if (mounted) {
+        messenger.showSnackBar(const SnackBar(content: Text('选择照片失败，请稍后再试')));
+      }
+    }
   }
 
   Future<void> _save() async {
@@ -149,25 +168,52 @@ class _CatProfileFormState extends ConsumerState<CatProfileForm> {
     FocusScope.of(context).unfocus();
     setState(() => _saving = true);
     final messenger = ScaffoldMessenger.of(context);
+    final storage = ref.read(mediaStorageProvider);
+    final oldAvatarPath = _avatarPath;
+    String? storedAvatarPath;
 
     try {
+      final pendingAvatar = _pendingAvatar;
+      if (pendingAvatar != null) {
+        final stored = await storage.storeFile(
+          File(pendingAvatar.path),
+          mimeType: pendingAvatar.mimeType,
+        );
+        storedAvatarPath = stored.relativePath;
+      }
+
       await ref
           .read(catRepositoryProvider)
           .updateProfile(
             catId: widget.cat.id,
             name: _nameController.text,
+            avatarPath: storedAvatarPath ?? _avatarPath,
             birthday: _birthday,
             gender: _gender,
             breed: _breedController.text,
             neutered: _neutered,
             memo: _memoController.text,
           );
+
+      if (storedAvatarPath != null &&
+          oldAvatarPath != null &&
+          oldAvatarPath != storedAvatarPath) {
+        try {
+          await storage.deleteRelative(oldAvatarPath);
+        } on Object {
+          // 旧头像清理失败不影响已经保存的新头像。
+        }
+      }
+
       if (!mounted) {
         return;
       }
       context.pop();
       messenger.showSnackBar(const SnackBar(content: Text('猫咪档案已保存')));
     } on Object {
+      if (storedAvatarPath != null) {
+        await storage.deleteRelative(storedAvatarPath);
+      }
       if (!mounted) {
         return;
       }
@@ -180,6 +226,26 @@ class _CatProfileFormState extends ConsumerState<CatProfileForm> {
   Widget build(BuildContext context) {
     final colors = context.catColors;
     final textTheme = Theme.of(context).textTheme;
+    final pendingAvatar = _pendingAvatar;
+    final avatar = pendingAvatar == null
+        ? CatAvatar(
+            avatarPath: _avatarPath,
+            size: 92,
+            background: colors.wash(colors.peach, opacity: 0.55),
+          )
+        : ClipOval(
+            child: Image.file(
+              File(pendingAvatar.path),
+              width: 92,
+              height: 92,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => CatAvatar(
+                avatarPath: _avatarPath,
+                size: 92,
+                background: colors.wash(colors.peach, opacity: 0.55),
+              ),
+            ),
+          );
 
     return Scaffold(
       backgroundColor: colors.background,
@@ -208,18 +274,56 @@ class _CatProfileFormState extends ConsumerState<CatProfileForm> {
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 48),
             children: <Widget>[
               Center(
-                child: Container(
-                  width: 88,
-                  height: 88,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: colors.wash(colors.peach, opacity: 0.55),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Text('🐱', style: TextStyle(fontSize: 44)),
+                child: Column(
+                  children: <Widget>[
+                    Semantics(
+                      button: true,
+                      label: '上传猫咪头像',
+                      child: InkWell(
+                        onTap: _saving ? null : _pickAvatar,
+                        customBorder: const CircleBorder(),
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: <Widget>[
+                            avatar,
+                            Positioned(
+                              right: 0,
+                              bottom: 0,
+                              child: Container(
+                                padding: const EdgeInsets.all(6),
+                                decoration: BoxDecoration(
+                                  color: colors.primaryStrong,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: colors.background,
+                                    width: 2,
+                                  ),
+                                ),
+                                child: Icon(
+                                  Icons.photo_camera_rounded,
+                                  size: 16,
+                                  color: colors.surface,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    TextButton.icon(
+                      key: const Key('cat-avatar-button'),
+                      onPressed: _saving ? null : _pickAvatar,
+                      icon: const Icon(Icons.photo_camera_outlined, size: 16),
+                      label: Text(
+                        _avatarPath == null && _pendingAvatar == null
+                            ? '上传头像'
+                            : '更换头像',
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 2),
               Text(
                 '把猫咪的小档案补完整',
                 textAlign: TextAlign.center,
@@ -264,14 +368,6 @@ class _CatProfileFormState extends ConsumerState<CatProfileForm> {
                         ),
                       ),
                     ),
-                    if (_birthday != null)
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: TextButton(
-                          onPressed: _clearBirthday,
-                          child: const Text('清除生日'),
-                        ),
-                      ),
                     const SizedBox(height: 8),
                     AppChoiceField<CatGender?>(
                       label: '性别',

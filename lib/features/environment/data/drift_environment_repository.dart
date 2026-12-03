@@ -107,6 +107,7 @@ class DriftEnvironmentRepository implements EnvironmentRepository {
     return switch (source) {
       EnvironmentSource.manual => 'MANUAL',
       EnvironmentSource.sensor => 'SENSOR',
+      EnvironmentSource.weather => 'WEATHER',
       EnvironmentSource.other => 'OTHER',
     };
   }
@@ -114,6 +115,7 @@ class DriftEnvironmentRepository implements EnvironmentRepository {
   static EnvironmentSource _sourceFromDatabase(String value) {
     return switch (value) {
       'SENSOR' => EnvironmentSource.sensor,
+      'WEATHER' => EnvironmentSource.weather,
       'OTHER' => EnvironmentSource.other,
       _ => EnvironmentSource.manual,
     };

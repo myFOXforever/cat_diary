@@ -3,6 +3,7 @@ import 'package:cat_diary/features/feeding/domain/feeding_record.dart';
 import 'package:cat_diary/features/litter/domain/litter_record.dart';
 import 'package:cat_diary/features/medication/domain/medication_record.dart';
 import 'package:cat_diary/features/mood/domain/mood_record.dart';
+import 'package:cat_diary/features/photo/domain/photo_record.dart';
 import 'package:cat_diary/features/water/domain/water_record.dart';
 import 'package:cat_diary/features/weight/domain/weight_record.dart';
 
@@ -17,6 +18,7 @@ class DayRecords {
     this.medication = const <MedicationRecord>[],
     this.mood = const <MoodRecord>[],
     this.environment = const <EnvironmentRecord>[],
+    this.photos = const <PhotoRecord>[],
     this.latestWeight,
   });
 
@@ -28,6 +30,7 @@ class DayRecords {
   final List<MedicationRecord> medication;
   final List<MoodRecord> mood;
   final List<EnvironmentRecord> environment;
+  final List<PhotoRecord> photos;
 
   /// 截止到当天结束前的最近一次称重。
   final WeightRecord? latestWeight;
@@ -39,7 +42,8 @@ class DayRecords {
       weight.isEmpty &&
       medication.isEmpty &&
       mood.isEmpty &&
-      environment.isEmpty;
+      environment.isEmpty &&
+      photos.isEmpty;
 }
 
 /// 首页摘要。null 表示“没有可用数据”，不能显示成 0。

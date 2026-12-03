@@ -2,6 +2,8 @@ import 'package:cat_diary/app/routes.dart';
 import 'package:cat_diary/app/theme/app_colors.dart';
 import 'package:cat_diary/app/theme/app_spacing.dart';
 import 'package:cat_diary/core/utils/app_dates.dart';
+import 'package:cat_diary/features/cats/presentation/providers/cat_providers.dart';
+import 'package:cat_diary/features/cats/presentation/widgets/cat_avatar.dart';
 import 'package:cat_diary/features/mood/domain/mood_record.dart';
 import 'package:cat_diary/features/records/domain/day_records.dart';
 import 'package:cat_diary/features/records/presentation/providers/record_providers.dart';
@@ -36,6 +38,7 @@ class DashboardPage extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
     final records = ref.watch(dayRecordsProvider(date)).value;
     final cards = _buildRecordCards(records);
+    final cat = ref.watch(primaryCatProvider).value;
     final mood = records == null || records.mood.isEmpty
         ? null
         : records.mood.first;
@@ -52,7 +55,7 @@ class DashboardPage extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            const _HomeHeader(),
+            _HomeHeader(avatarPath: cat?.avatarPath),
             const SizedBox(height: 20),
             AppDateSwitcher(
               date: date,
@@ -595,7 +598,9 @@ class _RecordPickerTile extends StatelessWidget {
 }
 
 class _HomeHeader extends StatelessWidget {
-  const _HomeHeader();
+  const _HomeHeader({required this.avatarPath});
+
+  final String? avatarPath;
 
   @override
   Widget build(BuildContext context) {
@@ -627,15 +632,11 @@ class _HomeHeader extends StatelessWidget {
         const SizedBox(width: 12),
         Semantics(
           label: '猫咪头像',
-          child: Container(
-            width: 48,
-            height: 48,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: colors.wash(colors.peach, opacity: 0.55),
-              borderRadius: BorderRadius.circular(17),
-            ),
-            child: const Text('🐱', style: TextStyle(fontSize: 28)),
+          child: CatAvatar(
+            avatarPath: avatarPath,
+            size: 48,
+            borderRadius: 17,
+            background: colors.wash(colors.peach, opacity: 0.55),
           ),
         ),
       ],

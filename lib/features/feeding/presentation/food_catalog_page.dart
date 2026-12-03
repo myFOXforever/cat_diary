@@ -114,8 +114,7 @@ class _FoodCatalogTile extends StatelessWidget {
       item.foodType.label,
       if (item.brand?.isNotEmpty == true) item.brand!,
       if (item.flavor?.isNotEmpty == true) item.flavor!,
-      if (item.packageSizeG != null)
-        '${formatRecordNumber(item.packageSizeG)} g',
+      if (item.packageSizeG != null) _formatPackageSize(item.packageSizeG!),
     ].join(' · ');
 
     return AppCard(
@@ -166,4 +165,11 @@ extension on FoodType {
     FoodType.freezeDried => '🍖',
     FoodType.other => '🍽️',
   };
+}
+
+String _formatPackageSize(double grams) {
+  if (grams >= 1000) {
+    return '${formatRecordNumber(grams / 1000, digits: 4)} kg';
+  }
+  return '${formatRecordNumber(grams, digits: 3)} g';
 }

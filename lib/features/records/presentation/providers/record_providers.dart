@@ -4,11 +4,13 @@ import 'package:cat_diary/core/database/daos/environment_dao.dart';
 import 'package:cat_diary/core/database/daos/litter_dao.dart';
 import 'package:cat_diary/core/database/daos/medication_dao.dart';
 import 'package:cat_diary/core/database/daos/mood_dao.dart';
+import 'package:cat_diary/core/database/daos/photo_dao.dart';
 import 'package:cat_diary/core/database/daos/water_dao.dart';
 import 'package:cat_diary/core/database/daos/weight_dao.dart';
 import 'package:cat_diary/core/database/database_providers.dart';
 import 'package:cat_diary/features/cats/presentation/providers/cat_providers.dart';
 import 'package:cat_diary/features/environment/data/drift_environment_repository.dart';
+import 'package:cat_diary/features/environment/data/weather_service.dart';
 import 'package:cat_diary/features/environment/domain/environment_record.dart';
 import 'package:cat_diary/features/environment/domain/environment_repository.dart';
 import 'package:cat_diary/features/feeding/data/drift_feeding_repository.dart';
@@ -23,6 +25,9 @@ import 'package:cat_diary/features/medication/domain/medication_repository.dart'
 import 'package:cat_diary/features/mood/data/drift_mood_repository.dart';
 import 'package:cat_diary/features/mood/domain/mood_record.dart';
 import 'package:cat_diary/features/mood/domain/mood_repository.dart';
+import 'package:cat_diary/features/photo/data/drift_photo_repository.dart';
+import 'package:cat_diary/features/photo/domain/photo_record.dart';
+import 'package:cat_diary/features/photo/domain/photo_repository.dart';
 import 'package:cat_diary/features/records/domain/day_records.dart';
 import 'package:cat_diary/features/records/domain/range_records.dart';
 import 'package:cat_diary/features/records/presentation/record_display.dart';
@@ -66,6 +71,14 @@ final environmentRepositoryProvider = Provider<EnvironmentRepository>((ref) {
   return DriftEnvironmentRepository(
     EnvironmentDao(ref.watch(appDatabaseProvider)),
   );
+});
+
+final photoRepositoryProvider = Provider<PhotoRepository>((ref) {
+  return DriftPhotoRepository(PhotoDao(ref.watch(appDatabaseProvider)));
+});
+
+final weatherServiceProvider = Provider<WeatherService>((ref) {
+  return OpenMeteoWeatherService();
 });
 
 final primaryCatIdProvider = Provider<int?>((ref) {
@@ -148,6 +161,15 @@ final environmentRecordsForDayProvider = StreamProvider.autoDispose
       return ref.watch(environmentRepositoryProvider).watchForDay(catId, day);
     });
 
+final photoRecordsForDayProvider = StreamProvider.autoDispose
+    .family<List<PhotoRecord>, DateTime>((ref, day) {
+      final catId = ref.watch(primaryCatIdProvider);
+      if (catId == null) {
+        return Stream<List<PhotoRecord>>.value(const <PhotoRecord>[]);
+      }
+      return ref.watch(photoRepositoryProvider).watchForDay(catId, day);
+    });
+
 final latestWeightForDayProvider = StreamProvider.autoDispose
     .family<WeightRecord?, DateTime>((ref, day) {
       final catId = ref.watch(primaryCatIdProvider);
@@ -192,6 +214,11 @@ final environmentRecordByIdProvider = FutureProvider.autoDispose
       return ref.watch(environmentRepositoryProvider).getById(id);
     });
 
+final photoRecordByIdProvider = FutureProvider.autoDispose
+    .family<PhotoRecord?, int>((ref, id) {
+      return ref.watch(photoRepositoryProvider).getById(id);
+    });
+
 final dayRecordsProvider = Provider.autoDispose
     .family<AsyncValue<DayRecords>, DateTime>((ref, day) {
       final feeding = ref.watch(feedingRecordsForDayProvider(day));
@@ -201,6 +228,7 @@ final dayRecordsProvider = Provider.autoDispose
       final medication = ref.watch(medicationRecordsForDayProvider(day));
       final mood = ref.watch(moodRecordsForDayProvider(day));
       final environment = ref.watch(environmentRecordsForDayProvider(day));
+      final photos = ref.watch(photoRecordsForDayProvider(day));
       final latestWeight = ref.watch(latestWeightForDayProvider(day));
 
       final dependencies = <AsyncValue<Object?>>[
@@ -211,6 +239,7 @@ final dayRecordsProvider = Provider.autoDispose
         medication,
         mood,
         environment,
+        photos,
         latestWeight,
       ];
 
@@ -241,6 +270,7 @@ final dayRecordsProvider = Provider.autoDispose
           medication: medication.value ?? const <MedicationRecord>[],
           mood: mood.value ?? const <MoodRecord>[],
           environment: environment.value ?? const <EnvironmentRecord>[],
+          photos: photos.value ?? const <PhotoRecord>[],
           latestWeight: latestWeight.value,
         ),
       );
@@ -311,6 +341,15 @@ final environmentRecordsInRangeProvider = StreamProvider.autoDispose
       return ref.watch(environmentRepositoryProvider).watchRange(catId, range);
     });
 
+final photoRecordsInRangeProvider = StreamProvider.autoDispose
+    .family<List<PhotoRecord>, DayRange>((ref, range) {
+      final catId = ref.watch(primaryCatIdProvider);
+      if (catId == null) {
+        return Stream<List<PhotoRecord>>.value(const <PhotoRecord>[]);
+      }
+      return ref.watch(photoRepositoryProvider).watchRange(catId, range);
+    });
+
 final rangeRecordsProvider = Provider.autoDispose
     .family<AsyncValue<RangeRecords>, DayRange>((ref, range) {
       final feeding = ref.watch(feedingRecordsInRangeProvider(range));
@@ -320,6 +359,7 @@ final rangeRecordsProvider = Provider.autoDispose
       final medication = ref.watch(medicationRecordsInRangeProvider(range));
       final mood = ref.watch(moodRecordsInRangeProvider(range));
       final environment = ref.watch(environmentRecordsInRangeProvider(range));
+      final photos = ref.watch(photoRecordsInRangeProvider(range));
 
       final dependencies = <AsyncValue<Object?>>[
         feeding,
@@ -329,6 +369,7 @@ final rangeRecordsProvider = Provider.autoDispose
         medication,
         mood,
         environment,
+        photos,
       ];
 
       AsyncValue<Object?>? failure;
@@ -358,6 +399,7 @@ final rangeRecordsProvider = Provider.autoDispose
           medication: medication.value ?? const <MedicationRecord>[],
           mood: mood.value ?? const <MoodRecord>[],
           environment: environment.value ?? const <EnvironmentRecord>[],
+          photos: photos.value ?? const <PhotoRecord>[],
         ),
       );
     });
@@ -375,6 +417,7 @@ final rangeTimelineProvider = Provider.autoDispose
               medication: data.medication,
               mood: data.mood,
               environment: data.environment,
+              photos: data.photos,
             ),
           );
     });

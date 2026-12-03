@@ -53,9 +53,31 @@ class DriftCatRepository implements CatRepository {
   }
 
   @override
+  Future<Cat> createCat(String name) async {
+    final normalized = name.trim();
+    if (normalized.isEmpty) {
+      throw ArgumentError.value(name, 'name', '猫咪名字不能为空');
+    }
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    final id = await _dao.insertCat(
+      CatsCompanion.insert(
+        name: normalized,
+        createdAt: nowMs,
+        updatedAt: nowMs,
+      ),
+    );
+    final created = await _dao.getCatById(id);
+    if (created == null) {
+      throw StateError('猫咪创建失败');
+    }
+    return _toDomain(created);
+  }
+
+  @override
   Future<void> updateProfile({
     required int catId,
     required String name,
+    required String? avatarPath,
     required DateTime? birthday,
     required CatGender? gender,
     required String? breed,
@@ -71,6 +93,7 @@ class DriftCatRepository implements CatRepository {
       catId,
       CatsCompanion(
         name: Value<String>(normalizedName),
+        avatarPath: Value<String?>(_nullIfBlank(avatarPath)),
         birthday: Value<String?>(
           birthday == null ? null : AppDates.isoDay(birthday),
         ),

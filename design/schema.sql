@@ -1,4 +1,4 @@
--- Cat Diary SQLite schema v1
+-- Cat Diary SQLite schema v2
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE cats (
@@ -169,6 +169,33 @@ CREATE TABLE daily_notes (
   FOREIGN KEY(cat_id) REFERENCES cats(id) ON DELETE CASCADE
 );
 
+CREATE TABLE medical_records (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  cat_id INTEGER NOT NULL,
+  visit_at INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  clinic TEXT,
+  veterinarian TEXT,
+  diagnosis TEXT,
+  treatment TEXT,
+  medications_text TEXT,
+  follow_up_at INTEGER,
+  note TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  FOREIGN KEY(cat_id) REFERENCES cats(id) ON DELETE CASCADE
+);
+
+CREATE TABLE photo_records (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  cat_id INTEGER NOT NULL,
+  recorded_at INTEGER NOT NULL,
+  note TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  FOREIGN KEY(cat_id) REFERENCES cats(id) ON DELETE CASCADE
+);
+
 CREATE TABLE reminders (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   cat_id INTEGER NOT NULL,
@@ -191,3 +218,5 @@ CREATE INDEX idx_medicine_cat_time ON medication_records(cat_id, recorded_at);
 CREATE INDEX idx_mood_cat_time ON mood_records(cat_id, recorded_at);
 CREATE INDEX idx_environment_cat_time ON environment_records(cat_id, recorded_at);
 CREATE INDEX idx_media_owner ON media_attachments(owner_type, owner_id);
+CREATE INDEX idx_medical_cat_time ON medical_records(cat_id, visit_at);
+CREATE INDEX idx_photo_cat_time ON photo_records(cat_id, recorded_at);

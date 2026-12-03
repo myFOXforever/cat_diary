@@ -103,4 +103,26 @@ void main() {
     expect(await files[0].exists(), isFalse);
     expect(await files[1].exists(), isFalse);
   });
+
+  test('附件文件已缺失时删除仍能完成数据库清理', () async {
+    final stored = await storeSample('missing.jpg');
+    final attachment = await repository.add(
+      catId: catId,
+      ownerType: MediaOwnerType.weight,
+      ownerId: 9,
+      media: stored,
+    );
+    final file = await storage.resolveFile(stored.relativePath);
+    await file.delete();
+
+    await repository.delete(attachment.id);
+
+    expect(
+      await repository.getForOwner(
+        ownerType: MediaOwnerType.weight,
+        ownerId: 9,
+      ),
+      isEmpty,
+    );
+  });
 }

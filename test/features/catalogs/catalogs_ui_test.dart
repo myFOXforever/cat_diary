@@ -38,6 +38,11 @@ Future<void> _cleanup(WidgetTester tester, AppDatabase database) async {
 
 void main() {
   testWidgets('可以通过食物档案页面新增食物', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     final database = await createTestDatabase();
     await tester.pumpWidget(
       ProviderScope(
@@ -62,6 +67,19 @@ void main() {
     await tester.enterText(nameField, '测试主粮');
     await tester.pump();
 
+    await tester.tap(
+      find.byKey(const ValueKey<String>('food-package-unit-kg')),
+    );
+    await tester.pump();
+    await tester.enterText(
+      find.descendant(
+        of: find.byKey(const Key('food-catalog-package-field')),
+        matching: find.byType(TextField),
+      ),
+      '1.5',
+    );
+    await tester.pump();
+
     final saveButton = find.byKey(const Key('food-catalog-save-button'));
     await tester.ensureVisible(saveButton);
     await tester.tap(saveButton);
@@ -69,9 +87,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 800));
 
     expect(find.text('食物档案已保存'), findsOneWidget);
+    expect(find.textContaining('1.5 kg'), findsOneWidget);
     final rows = await database.select(database.foodCatalog).get();
     expect(rows, hasLength(1));
     expect(rows.single.name, '测试主粮');
+    expect(rows.single.packageSizeG, 1500);
 
     await tester.tap(find.byType(BackButton));
     await tester.pump();

@@ -122,6 +122,20 @@ void main() {
     expect(record.source, EnvironmentSource.sensor);
     expect(await environment.watchForDay(catId, day).first, hasLength(1));
 
+    final weatherId = await environment.create(
+      catId,
+      EnvironmentDraft(
+        temperatureC: 12.5,
+        humidityPct: 48,
+        source: EnvironmentSource.weather,
+        recordedAt: DateTime(2026, 12, 3, 14),
+      ),
+    );
+    final weatherRecord = await environment.getById(weatherId);
+    expect(weatherRecord!.source, EnvironmentSource.weather);
+    expect(weatherRecord.temperatureC, 12.5);
+    expect(weatherRecord.humidityPct, 48);
+
     expect(
       () => environment.create(
         catId,

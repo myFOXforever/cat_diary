@@ -3,6 +3,7 @@ import 'package:cat_diary/features/feeding/domain/feeding_record.dart';
 import 'package:cat_diary/features/litter/domain/litter_record.dart';
 import 'package:cat_diary/features/medication/domain/medication_record.dart';
 import 'package:cat_diary/features/mood/domain/mood_record.dart';
+import 'package:cat_diary/features/photo/domain/photo_record.dart';
 import 'package:cat_diary/features/records/domain/day_records.dart';
 import 'package:cat_diary/features/water/domain/water_record.dart';
 import 'package:cat_diary/features/weight/domain/weight_record.dart';
@@ -33,6 +34,7 @@ List<RecordTimelineEntry> buildTimelineEntries(DayRecords data) {
     medication: data.medication,
     mood: data.mood,
     environment: data.environment,
+    photos: data.photos,
   );
 }
 
@@ -44,6 +46,7 @@ List<RecordTimelineEntry> buildTimelineEntriesFromLists({
   required List<MedicationRecord> medication,
   required List<MoodRecord> mood,
   required List<EnvironmentRecord> environment,
+  required List<PhotoRecord> photos,
 }) {
   final entries = <RecordTimelineEntry>[
     for (final record in feeding)
@@ -97,6 +100,14 @@ List<RecordTimelineEntry> buildTimelineEntriesFromLists({
     for (final record in environment)
       RecordTimelineEntry(
         type: RecordType.environment,
+        recordId: record.id,
+        recordedAt: record.recordedAt,
+        detail: record.displayDetail,
+        note: record.note,
+      ),
+    for (final record in photos)
+      RecordTimelineEntry(
+        type: RecordType.photo,
         recordId: record.id,
         recordedAt: record.recordedAt,
         detail: record.displayDetail,
@@ -265,6 +276,7 @@ extension EnvironmentSourceDisplay on EnvironmentSource {
   String get label => switch (this) {
     EnvironmentSource.manual => '手动测量',
     EnvironmentSource.sensor => '传感器',
+    EnvironmentSource.weather => '定位天气',
     EnvironmentSource.other => '其他',
   };
 }
@@ -324,4 +336,8 @@ extension EnvironmentRecordDisplay on EnvironmentRecord {
     ];
     return parts.join(' · ');
   }
+}
+
+extension PhotoRecordDisplay on PhotoRecord {
+  String get displayDetail => '照片记录';
 }

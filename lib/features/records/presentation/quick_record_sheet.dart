@@ -125,7 +125,7 @@ class _Picker extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  '饮食、饮水、排泄、体重、用药、状态和环境已经可以记录；照片记录与每日状态会在后续版本开放。',
+                  '饮食、饮水、排泄、体重、用药、状态、环境和照片均可记录；每日状态从首页填写。',
                   style: textTheme.bodySmall?.copyWith(
                     fontSize: 11.5,
                     height: 1.5,

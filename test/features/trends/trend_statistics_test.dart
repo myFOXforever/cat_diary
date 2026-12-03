@@ -181,6 +181,7 @@ void main() {
       medication: const [],
       mood: const [],
       environment: const [],
+      photos: const [],
     );
     final stats = TrendStatistics.fromRangeRecords(data);
 
@@ -217,6 +218,7 @@ void main() {
         medication: const [],
         mood: const [],
         environment: const [],
+        photos: const [],
       ),
     );
 

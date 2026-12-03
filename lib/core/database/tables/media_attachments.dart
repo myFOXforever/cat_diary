@@ -9,7 +9,8 @@ class MediaAttachments extends Table {
   IntColumn get catId =>
       integer().references(Cats, #id, onDelete: KeyAction.cascade)();
 
-  /// FEEDING / WATER / LITTER / WEIGHT / MEDICATION / MOOD / ENVIRONMENT / DAILY
+  /// FEEDING / WATER / LITTER / WEIGHT / MEDICATION / MOOD / ENVIRONMENT /
+  /// MEDICAL / PHOTO / DAILY
   TextColumn get ownerType => text()();
 
   IntColumn get ownerId => integer()();

@@ -6510,6 +6510,1166 @@ class MediaAttachmentsCompanion extends UpdateCompanion<MediaAttachmentRow> {
   }
 }
 
+class $MedicalRecordsTable extends MedicalRecords
+    with TableInfo<$MedicalRecordsTable, MedicalRecordRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MedicalRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _catIdMeta = const VerificationMeta('catId');
+  @override
+  late final GeneratedColumn<int> catId = GeneratedColumn<int>(
+    'cat_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES cats (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _visitAtMeta = const VerificationMeta(
+    'visitAt',
+  );
+  @override
+  late final GeneratedColumn<int> visitAt = GeneratedColumn<int>(
+    'visit_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _clinicMeta = const VerificationMeta('clinic');
+  @override
+  late final GeneratedColumn<String> clinic = GeneratedColumn<String>(
+    'clinic',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _veterinarianMeta = const VerificationMeta(
+    'veterinarian',
+  );
+  @override
+  late final GeneratedColumn<String> veterinarian = GeneratedColumn<String>(
+    'veterinarian',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _diagnosisMeta = const VerificationMeta(
+    'diagnosis',
+  );
+  @override
+  late final GeneratedColumn<String> diagnosis = GeneratedColumn<String>(
+    'diagnosis',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _treatmentMeta = const VerificationMeta(
+    'treatment',
+  );
+  @override
+  late final GeneratedColumn<String> treatment = GeneratedColumn<String>(
+    'treatment',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _medicationsTextMeta = const VerificationMeta(
+    'medicationsText',
+  );
+  @override
+  late final GeneratedColumn<String> medicationsText = GeneratedColumn<String>(
+    'medications_text',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _followUpAtMeta = const VerificationMeta(
+    'followUpAt',
+  );
+  @override
+  late final GeneratedColumn<int> followUpAt = GeneratedColumn<int>(
+    'follow_up_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    catId,
+    visitAt,
+    title,
+    clinic,
+    veterinarian,
+    diagnosis,
+    treatment,
+    medicationsText,
+    followUpAt,
+    note,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'medical_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MedicalRecordRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('cat_id')) {
+      context.handle(
+        _catIdMeta,
+        catId.isAcceptableOrUnknown(data['cat_id']!, _catIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_catIdMeta);
+    }
+    if (data.containsKey('visit_at')) {
+      context.handle(
+        _visitAtMeta,
+        visitAt.isAcceptableOrUnknown(data['visit_at']!, _visitAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_visitAtMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('clinic')) {
+      context.handle(
+        _clinicMeta,
+        clinic.isAcceptableOrUnknown(data['clinic']!, _clinicMeta),
+      );
+    }
+    if (data.containsKey('veterinarian')) {
+      context.handle(
+        _veterinarianMeta,
+        veterinarian.isAcceptableOrUnknown(
+          data['veterinarian']!,
+          _veterinarianMeta,
+        ),
+      );
+    }
+    if (data.containsKey('diagnosis')) {
+      context.handle(
+        _diagnosisMeta,
+        diagnosis.isAcceptableOrUnknown(data['diagnosis']!, _diagnosisMeta),
+      );
+    }
+    if (data.containsKey('treatment')) {
+      context.handle(
+        _treatmentMeta,
+        treatment.isAcceptableOrUnknown(data['treatment']!, _treatmentMeta),
+      );
+    }
+    if (data.containsKey('medications_text')) {
+      context.handle(
+        _medicationsTextMeta,
+        medicationsText.isAcceptableOrUnknown(
+          data['medications_text']!,
+          _medicationsTextMeta,
+        ),
+      );
+    }
+    if (data.containsKey('follow_up_at')) {
+      context.handle(
+        _followUpAtMeta,
+        followUpAt.isAcceptableOrUnknown(
+          data['follow_up_at']!,
+          _followUpAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MedicalRecordRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MedicalRecordRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      catId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cat_id'],
+      )!,
+      visitAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}visit_at'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      clinic: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}clinic'],
+      ),
+      veterinarian: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}veterinarian'],
+      ),
+      diagnosis: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}diagnosis'],
+      ),
+      treatment: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}treatment'],
+      ),
+      medicationsText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}medications_text'],
+      ),
+      followUpAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}follow_up_at'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $MedicalRecordsTable createAlias(String alias) {
+    return $MedicalRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class MedicalRecordRow extends DataClass
+    implements Insertable<MedicalRecordRow> {
+  final int id;
+  final int catId;
+  final int visitAt;
+  final String title;
+  final String? clinic;
+  final String? veterinarian;
+  final String? diagnosis;
+  final String? treatment;
+  final String? medicationsText;
+  final int? followUpAt;
+  final String? note;
+  final int createdAt;
+  final int updatedAt;
+  const MedicalRecordRow({
+    required this.id,
+    required this.catId,
+    required this.visitAt,
+    required this.title,
+    this.clinic,
+    this.veterinarian,
+    this.diagnosis,
+    this.treatment,
+    this.medicationsText,
+    this.followUpAt,
+    this.note,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['cat_id'] = Variable<int>(catId);
+    map['visit_at'] = Variable<int>(visitAt);
+    map['title'] = Variable<String>(title);
+    if (!nullToAbsent || clinic != null) {
+      map['clinic'] = Variable<String>(clinic);
+    }
+    if (!nullToAbsent || veterinarian != null) {
+      map['veterinarian'] = Variable<String>(veterinarian);
+    }
+    if (!nullToAbsent || diagnosis != null) {
+      map['diagnosis'] = Variable<String>(diagnosis);
+    }
+    if (!nullToAbsent || treatment != null) {
+      map['treatment'] = Variable<String>(treatment);
+    }
+    if (!nullToAbsent || medicationsText != null) {
+      map['medications_text'] = Variable<String>(medicationsText);
+    }
+    if (!nullToAbsent || followUpAt != null) {
+      map['follow_up_at'] = Variable<int>(followUpAt);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    return map;
+  }
+
+  MedicalRecordsCompanion toCompanion(bool nullToAbsent) {
+    return MedicalRecordsCompanion(
+      id: Value(id),
+      catId: Value(catId),
+      visitAt: Value(visitAt),
+      title: Value(title),
+      clinic: clinic == null && nullToAbsent
+          ? const Value.absent()
+          : Value(clinic),
+      veterinarian: veterinarian == null && nullToAbsent
+          ? const Value.absent()
+          : Value(veterinarian),
+      diagnosis: diagnosis == null && nullToAbsent
+          ? const Value.absent()
+          : Value(diagnosis),
+      treatment: treatment == null && nullToAbsent
+          ? const Value.absent()
+          : Value(treatment),
+      medicationsText: medicationsText == null && nullToAbsent
+          ? const Value.absent()
+          : Value(medicationsText),
+      followUpAt: followUpAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(followUpAt),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory MedicalRecordRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MedicalRecordRow(
+      id: serializer.fromJson<int>(json['id']),
+      catId: serializer.fromJson<int>(json['catId']),
+      visitAt: serializer.fromJson<int>(json['visitAt']),
+      title: serializer.fromJson<String>(json['title']),
+      clinic: serializer.fromJson<String?>(json['clinic']),
+      veterinarian: serializer.fromJson<String?>(json['veterinarian']),
+      diagnosis: serializer.fromJson<String?>(json['diagnosis']),
+      treatment: serializer.fromJson<String?>(json['treatment']),
+      medicationsText: serializer.fromJson<String?>(json['medicationsText']),
+      followUpAt: serializer.fromJson<int?>(json['followUpAt']),
+      note: serializer.fromJson<String?>(json['note']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'catId': serializer.toJson<int>(catId),
+      'visitAt': serializer.toJson<int>(visitAt),
+      'title': serializer.toJson<String>(title),
+      'clinic': serializer.toJson<String?>(clinic),
+      'veterinarian': serializer.toJson<String?>(veterinarian),
+      'diagnosis': serializer.toJson<String?>(diagnosis),
+      'treatment': serializer.toJson<String?>(treatment),
+      'medicationsText': serializer.toJson<String?>(medicationsText),
+      'followUpAt': serializer.toJson<int?>(followUpAt),
+      'note': serializer.toJson<String?>(note),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+    };
+  }
+
+  MedicalRecordRow copyWith({
+    int? id,
+    int? catId,
+    int? visitAt,
+    String? title,
+    Value<String?> clinic = const Value.absent(),
+    Value<String?> veterinarian = const Value.absent(),
+    Value<String?> diagnosis = const Value.absent(),
+    Value<String?> treatment = const Value.absent(),
+    Value<String?> medicationsText = const Value.absent(),
+    Value<int?> followUpAt = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+  }) => MedicalRecordRow(
+    id: id ?? this.id,
+    catId: catId ?? this.catId,
+    visitAt: visitAt ?? this.visitAt,
+    title: title ?? this.title,
+    clinic: clinic.present ? clinic.value : this.clinic,
+    veterinarian: veterinarian.present ? veterinarian.value : this.veterinarian,
+    diagnosis: diagnosis.present ? diagnosis.value : this.diagnosis,
+    treatment: treatment.present ? treatment.value : this.treatment,
+    medicationsText: medicationsText.present
+        ? medicationsText.value
+        : this.medicationsText,
+    followUpAt: followUpAt.present ? followUpAt.value : this.followUpAt,
+    note: note.present ? note.value : this.note,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  MedicalRecordRow copyWithCompanion(MedicalRecordsCompanion data) {
+    return MedicalRecordRow(
+      id: data.id.present ? data.id.value : this.id,
+      catId: data.catId.present ? data.catId.value : this.catId,
+      visitAt: data.visitAt.present ? data.visitAt.value : this.visitAt,
+      title: data.title.present ? data.title.value : this.title,
+      clinic: data.clinic.present ? data.clinic.value : this.clinic,
+      veterinarian: data.veterinarian.present
+          ? data.veterinarian.value
+          : this.veterinarian,
+      diagnosis: data.diagnosis.present ? data.diagnosis.value : this.diagnosis,
+      treatment: data.treatment.present ? data.treatment.value : this.treatment,
+      medicationsText: data.medicationsText.present
+          ? data.medicationsText.value
+          : this.medicationsText,
+      followUpAt: data.followUpAt.present
+          ? data.followUpAt.value
+          : this.followUpAt,
+      note: data.note.present ? data.note.value : this.note,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicalRecordRow(')
+          ..write('id: $id, ')
+          ..write('catId: $catId, ')
+          ..write('visitAt: $visitAt, ')
+          ..write('title: $title, ')
+          ..write('clinic: $clinic, ')
+          ..write('veterinarian: $veterinarian, ')
+          ..write('diagnosis: $diagnosis, ')
+          ..write('treatment: $treatment, ')
+          ..write('medicationsText: $medicationsText, ')
+          ..write('followUpAt: $followUpAt, ')
+          ..write('note: $note, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    catId,
+    visitAt,
+    title,
+    clinic,
+    veterinarian,
+    diagnosis,
+    treatment,
+    medicationsText,
+    followUpAt,
+    note,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MedicalRecordRow &&
+          other.id == this.id &&
+          other.catId == this.catId &&
+          other.visitAt == this.visitAt &&
+          other.title == this.title &&
+          other.clinic == this.clinic &&
+          other.veterinarian == this.veterinarian &&
+          other.diagnosis == this.diagnosis &&
+          other.treatment == this.treatment &&
+          other.medicationsText == this.medicationsText &&
+          other.followUpAt == this.followUpAt &&
+          other.note == this.note &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class MedicalRecordsCompanion extends UpdateCompanion<MedicalRecordRow> {
+  final Value<int> id;
+  final Value<int> catId;
+  final Value<int> visitAt;
+  final Value<String> title;
+  final Value<String?> clinic;
+  final Value<String?> veterinarian;
+  final Value<String?> diagnosis;
+  final Value<String?> treatment;
+  final Value<String?> medicationsText;
+  final Value<int?> followUpAt;
+  final Value<String?> note;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  const MedicalRecordsCompanion({
+    this.id = const Value.absent(),
+    this.catId = const Value.absent(),
+    this.visitAt = const Value.absent(),
+    this.title = const Value.absent(),
+    this.clinic = const Value.absent(),
+    this.veterinarian = const Value.absent(),
+    this.diagnosis = const Value.absent(),
+    this.treatment = const Value.absent(),
+    this.medicationsText = const Value.absent(),
+    this.followUpAt = const Value.absent(),
+    this.note = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  MedicalRecordsCompanion.insert({
+    this.id = const Value.absent(),
+    required int catId,
+    required int visitAt,
+    required String title,
+    this.clinic = const Value.absent(),
+    this.veterinarian = const Value.absent(),
+    this.diagnosis = const Value.absent(),
+    this.treatment = const Value.absent(),
+    this.medicationsText = const Value.absent(),
+    this.followUpAt = const Value.absent(),
+    this.note = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+  }) : catId = Value(catId),
+       visitAt = Value(visitAt),
+       title = Value(title),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<MedicalRecordRow> custom({
+    Expression<int>? id,
+    Expression<int>? catId,
+    Expression<int>? visitAt,
+    Expression<String>? title,
+    Expression<String>? clinic,
+    Expression<String>? veterinarian,
+    Expression<String>? diagnosis,
+    Expression<String>? treatment,
+    Expression<String>? medicationsText,
+    Expression<int>? followUpAt,
+    Expression<String>? note,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (catId != null) 'cat_id': catId,
+      if (visitAt != null) 'visit_at': visitAt,
+      if (title != null) 'title': title,
+      if (clinic != null) 'clinic': clinic,
+      if (veterinarian != null) 'veterinarian': veterinarian,
+      if (diagnosis != null) 'diagnosis': diagnosis,
+      if (treatment != null) 'treatment': treatment,
+      if (medicationsText != null) 'medications_text': medicationsText,
+      if (followUpAt != null) 'follow_up_at': followUpAt,
+      if (note != null) 'note': note,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  MedicalRecordsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? catId,
+    Value<int>? visitAt,
+    Value<String>? title,
+    Value<String?>? clinic,
+    Value<String?>? veterinarian,
+    Value<String?>? diagnosis,
+    Value<String?>? treatment,
+    Value<String?>? medicationsText,
+    Value<int?>? followUpAt,
+    Value<String?>? note,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+  }) {
+    return MedicalRecordsCompanion(
+      id: id ?? this.id,
+      catId: catId ?? this.catId,
+      visitAt: visitAt ?? this.visitAt,
+      title: title ?? this.title,
+      clinic: clinic ?? this.clinic,
+      veterinarian: veterinarian ?? this.veterinarian,
+      diagnosis: diagnosis ?? this.diagnosis,
+      treatment: treatment ?? this.treatment,
+      medicationsText: medicationsText ?? this.medicationsText,
+      followUpAt: followUpAt ?? this.followUpAt,
+      note: note ?? this.note,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (catId.present) {
+      map['cat_id'] = Variable<int>(catId.value);
+    }
+    if (visitAt.present) {
+      map['visit_at'] = Variable<int>(visitAt.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (clinic.present) {
+      map['clinic'] = Variable<String>(clinic.value);
+    }
+    if (veterinarian.present) {
+      map['veterinarian'] = Variable<String>(veterinarian.value);
+    }
+    if (diagnosis.present) {
+      map['diagnosis'] = Variable<String>(diagnosis.value);
+    }
+    if (treatment.present) {
+      map['treatment'] = Variable<String>(treatment.value);
+    }
+    if (medicationsText.present) {
+      map['medications_text'] = Variable<String>(medicationsText.value);
+    }
+    if (followUpAt.present) {
+      map['follow_up_at'] = Variable<int>(followUpAt.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicalRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('catId: $catId, ')
+          ..write('visitAt: $visitAt, ')
+          ..write('title: $title, ')
+          ..write('clinic: $clinic, ')
+          ..write('veterinarian: $veterinarian, ')
+          ..write('diagnosis: $diagnosis, ')
+          ..write('treatment: $treatment, ')
+          ..write('medicationsText: $medicationsText, ')
+          ..write('followUpAt: $followUpAt, ')
+          ..write('note: $note, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PhotoRecordsTable extends PhotoRecords
+    with TableInfo<$PhotoRecordsTable, PhotoRecordRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PhotoRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _catIdMeta = const VerificationMeta('catId');
+  @override
+  late final GeneratedColumn<int> catId = GeneratedColumn<int>(
+    'cat_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES cats (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _recordedAtMeta = const VerificationMeta(
+    'recordedAt',
+  );
+  @override
+  late final GeneratedColumn<int> recordedAt = GeneratedColumn<int>(
+    'recorded_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    catId,
+    recordedAt,
+    note,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'photo_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PhotoRecordRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('cat_id')) {
+      context.handle(
+        _catIdMeta,
+        catId.isAcceptableOrUnknown(data['cat_id']!, _catIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_catIdMeta);
+    }
+    if (data.containsKey('recorded_at')) {
+      context.handle(
+        _recordedAtMeta,
+        recordedAt.isAcceptableOrUnknown(data['recorded_at']!, _recordedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordedAtMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PhotoRecordRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PhotoRecordRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      catId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cat_id'],
+      )!,
+      recordedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}recorded_at'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PhotoRecordsTable createAlias(String alias) {
+    return $PhotoRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class PhotoRecordRow extends DataClass implements Insertable<PhotoRecordRow> {
+  final int id;
+  final int catId;
+  final int recordedAt;
+  final String? note;
+  final int createdAt;
+  final int updatedAt;
+  const PhotoRecordRow({
+    required this.id,
+    required this.catId,
+    required this.recordedAt,
+    this.note,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['cat_id'] = Variable<int>(catId);
+    map['recorded_at'] = Variable<int>(recordedAt);
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    return map;
+  }
+
+  PhotoRecordsCompanion toCompanion(bool nullToAbsent) {
+    return PhotoRecordsCompanion(
+      id: Value(id),
+      catId: Value(catId),
+      recordedAt: Value(recordedAt),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory PhotoRecordRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PhotoRecordRow(
+      id: serializer.fromJson<int>(json['id']),
+      catId: serializer.fromJson<int>(json['catId']),
+      recordedAt: serializer.fromJson<int>(json['recordedAt']),
+      note: serializer.fromJson<String?>(json['note']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'catId': serializer.toJson<int>(catId),
+      'recordedAt': serializer.toJson<int>(recordedAt),
+      'note': serializer.toJson<String?>(note),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+    };
+  }
+
+  PhotoRecordRow copyWith({
+    int? id,
+    int? catId,
+    int? recordedAt,
+    Value<String?> note = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+  }) => PhotoRecordRow(
+    id: id ?? this.id,
+    catId: catId ?? this.catId,
+    recordedAt: recordedAt ?? this.recordedAt,
+    note: note.present ? note.value : this.note,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  PhotoRecordRow copyWithCompanion(PhotoRecordsCompanion data) {
+    return PhotoRecordRow(
+      id: data.id.present ? data.id.value : this.id,
+      catId: data.catId.present ? data.catId.value : this.catId,
+      recordedAt: data.recordedAt.present
+          ? data.recordedAt.value
+          : this.recordedAt,
+      note: data.note.present ? data.note.value : this.note,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PhotoRecordRow(')
+          ..write('id: $id, ')
+          ..write('catId: $catId, ')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('note: $note, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, catId, recordedAt, note, createdAt, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PhotoRecordRow &&
+          other.id == this.id &&
+          other.catId == this.catId &&
+          other.recordedAt == this.recordedAt &&
+          other.note == this.note &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class PhotoRecordsCompanion extends UpdateCompanion<PhotoRecordRow> {
+  final Value<int> id;
+  final Value<int> catId;
+  final Value<int> recordedAt;
+  final Value<String?> note;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  const PhotoRecordsCompanion({
+    this.id = const Value.absent(),
+    this.catId = const Value.absent(),
+    this.recordedAt = const Value.absent(),
+    this.note = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  PhotoRecordsCompanion.insert({
+    this.id = const Value.absent(),
+    required int catId,
+    required int recordedAt,
+    this.note = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+  }) : catId = Value(catId),
+       recordedAt = Value(recordedAt),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<PhotoRecordRow> custom({
+    Expression<int>? id,
+    Expression<int>? catId,
+    Expression<int>? recordedAt,
+    Expression<String>? note,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (catId != null) 'cat_id': catId,
+      if (recordedAt != null) 'recorded_at': recordedAt,
+      if (note != null) 'note': note,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  PhotoRecordsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? catId,
+    Value<int>? recordedAt,
+    Value<String?>? note,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+  }) {
+    return PhotoRecordsCompanion(
+      id: id ?? this.id,
+      catId: catId ?? this.catId,
+      recordedAt: recordedAt ?? this.recordedAt,
+      note: note ?? this.note,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (catId.present) {
+      map['cat_id'] = Variable<int>(catId.value);
+    }
+    if (recordedAt.present) {
+      map['recorded_at'] = Variable<int>(recordedAt.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PhotoRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('catId: $catId, ')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('note: $note, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $DailyNotesTable extends DailyNotes
     with TableInfo<$DailyNotesTable, DailyNoteRow> {
   @override
@@ -7540,6 +8700,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $MediaAttachmentsTable mediaAttachments = $MediaAttachmentsTable(
     this,
   );
+  late final $MedicalRecordsTable medicalRecords = $MedicalRecordsTable(this);
+  late final $PhotoRecordsTable photoRecords = $PhotoRecordsTable(this);
   late final $DailyNotesTable dailyNotes = $DailyNotesTable(this);
   late final $RemindersTable reminders = $RemindersTable(this);
   late final Index idxFeedingCatTime = Index(
@@ -7574,6 +8736,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_media_owner',
     'CREATE INDEX idx_media_owner ON media_attachments (owner_type, owner_id)',
   );
+  late final Index idxMedicalCatTime = Index(
+    'idx_medical_cat_time',
+    'CREATE INDEX idx_medical_cat_time ON medical_records (cat_id, visit_at)',
+  );
+  late final Index idxPhotoCatTime = Index(
+    'idx_photo_cat_time',
+    'CREATE INDEX idx_photo_cat_time ON photo_records (cat_id, recorded_at)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -7590,6 +8760,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     moodRecords,
     environmentRecords,
     mediaAttachments,
+    medicalRecords,
+    photoRecords,
     dailyNotes,
     reminders,
     idxFeedingCatTime,
@@ -7600,6 +8772,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxMoodCatTime,
     idxEnvironmentCatTime,
     idxMediaOwner,
+    idxMedicalCatTime,
+    idxPhotoCatTime,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -7686,6 +8860,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('media_attachments', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'cats',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('medical_records', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'cats',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('photo_records', kind: UpdateKind.delete)],
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
@@ -7923,6 +9111,42 @@ final class $$CatsTableReferences
     final cache = $_typedResult.readTableOrNull(
       _mediaAttachmentsRefsTable($_db),
     );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$MedicalRecordsTable, List<MedicalRecordRow>>
+  _medicalRecordsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.medicalRecords,
+    aliasName: 'cats__id__medical_records__cat_id',
+  );
+
+  $$MedicalRecordsTableProcessedTableManager get medicalRecordsRefs {
+    final manager = $$MedicalRecordsTableTableManager(
+      $_db,
+      $_db.medicalRecords,
+    ).filter((f) => f.catId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_medicalRecordsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PhotoRecordsTable, List<PhotoRecordRow>>
+  _photoRecordsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.photoRecords,
+    aliasName: 'cats__id__photo_records__cat_id',
+  );
+
+  $$PhotoRecordsTableProcessedTableManager get photoRecordsRefs {
+    final manager = $$PhotoRecordsTableTableManager(
+      $_db,
+      $_db.photoRecords,
+    ).filter((f) => f.catId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_photoRecordsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -8269,6 +9493,56 @@ class $$CatsTableFilterComposer extends Composer<_$AppDatabase, $CatsTable> {
           }) => $$MediaAttachmentsTableFilterComposer(
             $db: $db,
             $table: $db.mediaAttachments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> medicalRecordsRefs(
+    Expression<bool> Function($$MedicalRecordsTableFilterComposer f) f,
+  ) {
+    final $$MedicalRecordsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.medicalRecords,
+      getReferencedColumn: (t) => t.catId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MedicalRecordsTableFilterComposer(
+            $db: $db,
+            $table: $db.medicalRecords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> photoRecordsRefs(
+    Expression<bool> Function($$PhotoRecordsTableFilterComposer f) f,
+  ) {
+    final $$PhotoRecordsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.photoRecords,
+      getReferencedColumn: (t) => t.catId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotoRecordsTableFilterComposer(
+            $db: $db,
+            $table: $db.photoRecords,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -8691,6 +9965,56 @@ class $$CatsTableAnnotationComposer
     return f(composer);
   }
 
+  Expression<T> medicalRecordsRefs<T extends Object>(
+    Expression<T> Function($$MedicalRecordsTableAnnotationComposer a) f,
+  ) {
+    final $$MedicalRecordsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.medicalRecords,
+      getReferencedColumn: (t) => t.catId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MedicalRecordsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.medicalRecords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> photoRecordsRefs<T extends Object>(
+    Expression<T> Function($$PhotoRecordsTableAnnotationComposer a) f,
+  ) {
+    final $$PhotoRecordsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.photoRecords,
+      getReferencedColumn: (t) => t.catId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotoRecordsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.photoRecords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
   Expression<T> dailyNotesRefs<T extends Object>(
     Expression<T> Function($$DailyNotesTableAnnotationComposer a) f,
   ) {
@@ -8766,6 +10090,8 @@ class $$CatsTableTableManager
             bool moodRecordsRefs,
             bool environmentRecordsRefs,
             bool mediaAttachmentsRefs,
+            bool medicalRecordsRefs,
+            bool photoRecordsRefs,
             bool dailyNotesRefs,
             bool remindersRefs,
           })
@@ -8853,6 +10179,8 @@ class $$CatsTableTableManager
                 moodRecordsRefs = false,
                 environmentRecordsRefs = false,
                 mediaAttachmentsRefs = false,
+                medicalRecordsRefs = false,
+                photoRecordsRefs = false,
                 dailyNotesRefs = false,
                 remindersRefs = false,
               }) {
@@ -8869,6 +10197,8 @@ class $$CatsTableTableManager
                     if (moodRecordsRefs) db.moodRecords,
                     if (environmentRecordsRefs) db.environmentRecords,
                     if (mediaAttachmentsRefs) db.mediaAttachments,
+                    if (medicalRecordsRefs) db.medicalRecords,
+                    if (photoRecordsRefs) db.photoRecords,
                     if (dailyNotesRefs) db.dailyNotes,
                     if (remindersRefs) db.reminders,
                   ],
@@ -9065,6 +10395,44 @@ class $$CatsTableTableManager
                           referencedColumn: 'cat_id',
                           typedResults: items,
                         ),
+                      if (medicalRecordsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          CatRow,
+                          $CatsTable,
+                          MedicalRecordRow,
+                          $MedicalRecordsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CatsTableReferences
+                              ._medicalRecordsRefsTable(db),
+                          managerFromTypedResult: (p0) => $$CatsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).medicalRecordsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'cat_id',
+                          typedResults: items,
+                        ),
+                      if (photoRecordsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          CatRow,
+                          $CatsTable,
+                          PhotoRecordRow,
+                          $PhotoRecordsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CatsTableReferences
+                              ._photoRecordsRefsTable(db),
+                          managerFromTypedResult: (p0) => $$CatsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).photoRecordsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'cat_id',
+                          typedResults: items,
+                        ),
                       if (dailyNotesRefs)
                         await $_getPrefetchedDataByColumns<
                           CatRow,
@@ -9134,6 +10502,8 @@ typedef $$CatsTableProcessedTableManager =
         bool moodRecordsRefs,
         bool environmentRecordsRefs,
         bool mediaAttachmentsRefs,
+        bool medicalRecordsRefs,
+        bool photoRecordsRefs,
         bool dailyNotesRefs,
         bool remindersRefs,
       })
@@ -13572,6 +14942,815 @@ typedef $$MediaAttachmentsTableProcessedTableManager =
       MediaAttachmentRow,
       PrefetchHooks Function({bool catId})
     >;
+typedef $$MedicalRecordsTableCreateCompanionBuilder =
+    MedicalRecordsCompanion Function({
+      Value<int> id,
+      required int catId,
+      required int visitAt,
+      required String title,
+      Value<String?> clinic,
+      Value<String?> veterinarian,
+      Value<String?> diagnosis,
+      Value<String?> treatment,
+      Value<String?> medicationsText,
+      Value<int?> followUpAt,
+      Value<String?> note,
+      required int createdAt,
+      required int updatedAt,
+    });
+typedef $$MedicalRecordsTableUpdateCompanionBuilder =
+    MedicalRecordsCompanion Function({
+      Value<int> id,
+      Value<int> catId,
+      Value<int> visitAt,
+      Value<String> title,
+      Value<String?> clinic,
+      Value<String?> veterinarian,
+      Value<String?> diagnosis,
+      Value<String?> treatment,
+      Value<String?> medicationsText,
+      Value<int?> followUpAt,
+      Value<String?> note,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+    });
+
+final class $$MedicalRecordsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $MedicalRecordsTable, MedicalRecordRow> {
+  $$MedicalRecordsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $CatsTable _catIdTable(_$AppDatabase db) =>
+      db.cats.createAlias('medical_records__cat_id__cats__id');
+
+  $$CatsTableProcessedTableManager get catId {
+    final $_column = $_itemColumn<int>('cat_id')!;
+
+    final manager = $$CatsTableTableManager(
+      $_db,
+      $_db.cats,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_catIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$MedicalRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $MedicalRecordsTable> {
+  $$MedicalRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get visitAt => $composableBuilder(
+    column: $table.visitAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get clinic => $composableBuilder(
+    column: $table.clinic,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get veterinarian => $composableBuilder(
+    column: $table.veterinarian,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get diagnosis => $composableBuilder(
+    column: $table.diagnosis,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get treatment => $composableBuilder(
+    column: $table.treatment,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get medicationsText => $composableBuilder(
+    column: $table.medicationsText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get followUpAt => $composableBuilder(
+    column: $table.followUpAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CatsTableFilterComposer get catId {
+    final $$CatsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.catId,
+      referencedTable: $db.cats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CatsTableFilterComposer(
+            $db: $db,
+            $table: $db.cats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicalRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $MedicalRecordsTable> {
+  $$MedicalRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get visitAt => $composableBuilder(
+    column: $table.visitAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get clinic => $composableBuilder(
+    column: $table.clinic,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get veterinarian => $composableBuilder(
+    column: $table.veterinarian,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get diagnosis => $composableBuilder(
+    column: $table.diagnosis,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get treatment => $composableBuilder(
+    column: $table.treatment,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get medicationsText => $composableBuilder(
+    column: $table.medicationsText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get followUpAt => $composableBuilder(
+    column: $table.followUpAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CatsTableOrderingComposer get catId {
+    final $$CatsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.catId,
+      referencedTable: $db.cats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CatsTableOrderingComposer(
+            $db: $db,
+            $table: $db.cats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicalRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MedicalRecordsTable> {
+  $$MedicalRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get visitAt =>
+      $composableBuilder(column: $table.visitAt, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get clinic =>
+      $composableBuilder(column: $table.clinic, builder: (column) => column);
+
+  GeneratedColumn<String> get veterinarian => $composableBuilder(
+    column: $table.veterinarian,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get diagnosis =>
+      $composableBuilder(column: $table.diagnosis, builder: (column) => column);
+
+  GeneratedColumn<String> get treatment =>
+      $composableBuilder(column: $table.treatment, builder: (column) => column);
+
+  GeneratedColumn<String> get medicationsText => $composableBuilder(
+    column: $table.medicationsText,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get followUpAt => $composableBuilder(
+    column: $table.followUpAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$CatsTableAnnotationComposer get catId {
+    final $$CatsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.catId,
+      referencedTable: $db.cats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CatsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.cats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicalRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MedicalRecordsTable,
+          MedicalRecordRow,
+          $$MedicalRecordsTableFilterComposer,
+          $$MedicalRecordsTableOrderingComposer,
+          $$MedicalRecordsTableAnnotationComposer,
+          $$MedicalRecordsTableCreateCompanionBuilder,
+          $$MedicalRecordsTableUpdateCompanionBuilder,
+          (MedicalRecordRow, $$MedicalRecordsTableReferences),
+          MedicalRecordRow,
+          PrefetchHooks Function({bool catId})
+        > {
+  $$MedicalRecordsTableTableManager(
+    _$AppDatabase db,
+    $MedicalRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MedicalRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MedicalRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MedicalRecordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> catId = const Value.absent(),
+                Value<int> visitAt = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String?> clinic = const Value.absent(),
+                Value<String?> veterinarian = const Value.absent(),
+                Value<String?> diagnosis = const Value.absent(),
+                Value<String?> treatment = const Value.absent(),
+                Value<String?> medicationsText = const Value.absent(),
+                Value<int?> followUpAt = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+              }) => MedicalRecordsCompanion(
+                id: id,
+                catId: catId,
+                visitAt: visitAt,
+                title: title,
+                clinic: clinic,
+                veterinarian: veterinarian,
+                diagnosis: diagnosis,
+                treatment: treatment,
+                medicationsText: medicationsText,
+                followUpAt: followUpAt,
+                note: note,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int catId,
+                required int visitAt,
+                required String title,
+                Value<String?> clinic = const Value.absent(),
+                Value<String?> veterinarian = const Value.absent(),
+                Value<String?> diagnosis = const Value.absent(),
+                Value<String?> treatment = const Value.absent(),
+                Value<String?> medicationsText = const Value.absent(),
+                Value<int?> followUpAt = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+              }) => MedicalRecordsCompanion.insert(
+                id: id,
+                catId: catId,
+                visitAt: visitAt,
+                title: title,
+                clinic: clinic,
+                veterinarian: veterinarian,
+                diagnosis: diagnosis,
+                treatment: treatment,
+                medicationsText: medicationsText,
+                followUpAt: followUpAt,
+                note: note,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MedicalRecordsTable, MedicalRecordRow>(table),
+                  $$MedicalRecordsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({catId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (catId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.catId,
+                                referencedTable: $$MedicalRecordsTableReferences
+                                    ._catIdTable(db),
+                                referencedColumn:
+                                    $$MedicalRecordsTableReferences
+                                        ._catIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MedicalRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MedicalRecordsTable,
+      MedicalRecordRow,
+      $$MedicalRecordsTableFilterComposer,
+      $$MedicalRecordsTableOrderingComposer,
+      $$MedicalRecordsTableAnnotationComposer,
+      $$MedicalRecordsTableCreateCompanionBuilder,
+      $$MedicalRecordsTableUpdateCompanionBuilder,
+      (MedicalRecordRow, $$MedicalRecordsTableReferences),
+      MedicalRecordRow,
+      PrefetchHooks Function({bool catId})
+    >;
+typedef $$PhotoRecordsTableCreateCompanionBuilder =
+    PhotoRecordsCompanion Function({
+      Value<int> id,
+      required int catId,
+      required int recordedAt,
+      Value<String?> note,
+      required int createdAt,
+      required int updatedAt,
+    });
+typedef $$PhotoRecordsTableUpdateCompanionBuilder =
+    PhotoRecordsCompanion Function({
+      Value<int> id,
+      Value<int> catId,
+      Value<int> recordedAt,
+      Value<String?> note,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+    });
+
+final class $$PhotoRecordsTableReferences
+    extends BaseReferences<_$AppDatabase, $PhotoRecordsTable, PhotoRecordRow> {
+  $$PhotoRecordsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $CatsTable _catIdTable(_$AppDatabase db) =>
+      db.cats.createAlias('photo_records__cat_id__cats__id');
+
+  $$CatsTableProcessedTableManager get catId {
+    final $_column = $_itemColumn<int>('cat_id')!;
+
+    final manager = $$CatsTableTableManager(
+      $_db,
+      $_db.cats,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_catIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PhotoRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $PhotoRecordsTable> {
+  $$PhotoRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get recordedAt => $composableBuilder(
+    column: $table.recordedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CatsTableFilterComposer get catId {
+    final $$CatsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.catId,
+      referencedTable: $db.cats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CatsTableFilterComposer(
+            $db: $db,
+            $table: $db.cats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PhotoRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PhotoRecordsTable> {
+  $$PhotoRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get recordedAt => $composableBuilder(
+    column: $table.recordedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CatsTableOrderingComposer get catId {
+    final $$CatsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.catId,
+      referencedTable: $db.cats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CatsTableOrderingComposer(
+            $db: $db,
+            $table: $db.cats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PhotoRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PhotoRecordsTable> {
+  $$PhotoRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get recordedAt => $composableBuilder(
+    column: $table.recordedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$CatsTableAnnotationComposer get catId {
+    final $$CatsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.catId,
+      referencedTable: $db.cats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CatsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.cats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PhotoRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PhotoRecordsTable,
+          PhotoRecordRow,
+          $$PhotoRecordsTableFilterComposer,
+          $$PhotoRecordsTableOrderingComposer,
+          $$PhotoRecordsTableAnnotationComposer,
+          $$PhotoRecordsTableCreateCompanionBuilder,
+          $$PhotoRecordsTableUpdateCompanionBuilder,
+          (PhotoRecordRow, $$PhotoRecordsTableReferences),
+          PhotoRecordRow,
+          PrefetchHooks Function({bool catId})
+        > {
+  $$PhotoRecordsTableTableManager(_$AppDatabase db, $PhotoRecordsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PhotoRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PhotoRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PhotoRecordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> catId = const Value.absent(),
+                Value<int> recordedAt = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+              }) => PhotoRecordsCompanion(
+                id: id,
+                catId: catId,
+                recordedAt: recordedAt,
+                note: note,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int catId,
+                required int recordedAt,
+                Value<String?> note = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+              }) => PhotoRecordsCompanion.insert(
+                id: id,
+                catId: catId,
+                recordedAt: recordedAt,
+                note: note,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PhotoRecordsTable, PhotoRecordRow>(table),
+                  $$PhotoRecordsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({catId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (catId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.catId,
+                                referencedTable: $$PhotoRecordsTableReferences
+                                    ._catIdTable(db),
+                                referencedColumn: $$PhotoRecordsTableReferences
+                                    ._catIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PhotoRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PhotoRecordsTable,
+      PhotoRecordRow,
+      $$PhotoRecordsTableFilterComposer,
+      $$PhotoRecordsTableOrderingComposer,
+      $$PhotoRecordsTableAnnotationComposer,
+      $$PhotoRecordsTableCreateCompanionBuilder,
+      $$PhotoRecordsTableUpdateCompanionBuilder,
+      (PhotoRecordRow, $$PhotoRecordsTableReferences),
+      PhotoRecordRow,
+      PrefetchHooks Function({bool catId})
+    >;
 typedef $$DailyNotesTableCreateCompanionBuilder =
     DailyNotesCompanion Function({
       Value<int> id,
@@ -14339,6 +16518,10 @@ class $AppDatabaseManager {
       $$EnvironmentRecordsTableTableManager(_db, _db.environmentRecords);
   $$MediaAttachmentsTableTableManager get mediaAttachments =>
       $$MediaAttachmentsTableTableManager(_db, _db.mediaAttachments);
+  $$MedicalRecordsTableTableManager get medicalRecords =>
+      $$MedicalRecordsTableTableManager(_db, _db.medicalRecords);
+  $$PhotoRecordsTableTableManager get photoRecords =>
+      $$PhotoRecordsTableTableManager(_db, _db.photoRecords);
   $$DailyNotesTableTableManager get dailyNotes =>
       $$DailyNotesTableTableManager(_db, _db.dailyNotes);
   $$RemindersTableTableManager get reminders =>

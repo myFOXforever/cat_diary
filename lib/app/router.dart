@@ -4,6 +4,7 @@ import 'package:cat_diary/app/theme/app_colors.dart';
 import 'package:cat_diary/features/cats/presentation/cat_profile_edit_page.dart';
 import 'package:cat_diary/features/dashboard/presentation/dashboard_page.dart';
 import 'package:cat_diary/features/feeding/presentation/food_catalog_page.dart';
+import 'package:cat_diary/features/medical/presentation/medical_records_page.dart';
 import 'package:cat_diary/features/medication/presentation/medication_catalog_page.dart';
 import 'package:cat_diary/features/records/presentation/record_entry_page.dart';
 import 'package:cat_diary/features/records/presentation/records_page.dart';
@@ -82,6 +83,11 @@ final GoRouter appRouter = GoRouter(
                   path: 'medications',
                   name: AppRouteNames.medicationCatalog,
                   builder: (context, state) => const MedicationCatalogPage(),
+                ),
+                GoRoute(
+                  path: 'medical',
+                  name: AppRouteNames.medicalRecords,
+                  builder: (context, state) => const MedicalRecordsPage(),
                 ),
                 GoRoute(
                   path: 'reminders',

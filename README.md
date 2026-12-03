@@ -2,26 +2,30 @@
 
 本地优先的猫咪日常记录 Flutter 应用。无账号、无网络也能完整使用；记录、图片和备份都留在设备本地。
 
-> 当前进度：**Sprint 5 — 提醒与备份**。本地提醒、JSON/CSV 导出、ZIP 全量备份恢复均已接入；项目功能迭代完成，进入发布前测试阶段。
+> 当前进度：**Sprint 6 — 测试与发布**。v2 数据库、病历、独立照片、多猫切换、验收测试、正式签名与启动图标均已完成，release APK/AAB 已构建。
 
 ## 已完成
 
 - Flutter stable + Dart 工程，依赖按技术选型预置（Drift、Riverpod、go_router、fl_chart、本地通知、CSV/PDF、archive 等）。
-- **Drift v1 数据库**：13 张业务表、8 个时间/附件索引、外键与 CHECK 约束，对齐 `design/schema.sql`。
+- **Drift v2 数据库**：15 张业务表、10 个索引、外键与 CHECK 约束，对齐 `design/schema.sql`。
 - **默认猫咪与档案编辑**：首次启动自动创建“小橘”，支持名字、生日、性别、品种、绝育情况和备注的编辑与本地持久化。
 - **数据层分层**：CatDao → DriftCatRepository → 领域模型 `Cat`；Riverpod `primaryCatProvider` 驱动档案页实时刷新。
-- **迁移框架**：`schemaVersion = 1`、`onUpgrade` 步骤注册表、外键 PRAGMA 与迁移说明文档。
-- **核心记录 CRUD**：饮食（投放/剩余/摄入未知规则）、饮水（测量与来源）、排泄（类型/量/形态/异常标记）、体重，均提供新增、编辑、删除。
-- **首页联动**：四类记录的今日摘要、按本地日期的时间轴；最新体重按所选日期截止查询。
-- **记录页**：单日/近7天/近30天/全部日期范围，7 类记录筛选，跨日时间轴，点击编辑/删除；未记录与 0 严格区分。
+- **迁移框架**：`schemaVersion = 2`、v1→v2 迁移与保留数据的自动化测试、外键 PRAGMA 与迁移说明文档。
+- **核心记录 CRUD**：饮食（投放/剩余/摄入未知规则）、饮水（测量与来源）、排泄（类型/量/形态/异常标记）、体重、用药、精神状态、环境、独立照片，均提供新增、编辑、删除。
+- **首页联动**：当日摘要卡与时间轴接入真实数据，支持今日状态快捷编辑；最新体重按所选日期截止查询。
+- **记录页**：单日/近7天/近30天/全部日期范围，8 类记录筛选，跨日时间轴，点击编辑/删除；未记录与 0 严格区分。
 - **趋势页**：体重真实曲线（fl_chart）、每日干粮投放量柱状图、主动饮水柱状图、排尿/排便/异常统计；支持近7天/30天/90天/全部。
 - **检索**：所有记录按本地日期边界查询，缺失日期不补 0，图表只绘制真实数据点。
 - **本地提醒**：提醒 CRUD、每周重复、通知权限申请、启动时重排与开机接收器；通知由系统本地调度，无需联网。
 - **导出**：JSON 单文件导出；CSV 按数据表拆分并通过系统分享面板保存/发送。
 - **ZIP 备份恢复**：manifest + SQLite 数据库 + media 文件夹；恢复前校验 zip 结构、格式版本和 schema 版本，恢复后做外键完整性检查。
 - **图片附件**：相册多选、平台压缩（最长边 1600、质量 82）、复制到应用私有目录；数据库只存相对路径，每个记录最多 9 张，编辑时可增删。
-- **用药/精神状态/环境**：完整 CRUD、时间轴联动；用药状态、食欲/活动量/异常表现、温湿度与来源均已建模。
+- **用药/精神状态/环境**：完整 CRUD、时间轴联动；用药状态、食欲/活动量/异常表现、温湿度与来源均已建模。环境记录支持用手机定位导入 Open-Meteo 实时温湿度（免 API Key），来源自动标记为「定位天气」；该功能为可选联网操作，不联网时仍可手动填写。
 - **食物/药品档案**：完整 CRUD；饮食和用药表单可直接从档案选择，记录保存关联 ID 与名称快照，档案修改或删除不影响历史记录。
+- **病历**：就诊时间、医院/兽医、诊断、治疗、用药、复诊日期和备注的完整 CRUD；支持上传多张检查/化验图片；医院栏可通过定位搜索附近宠物医院（OpenStreetMap Overpass，免 API Key）并一键填入。该搜索为可选联网功能，定位仅用于本次搜索；不联网时仍可手动填写医院。
+- **独立照片记录**：记录时间 + 图片附件 + 备注；图片先压缩复制到私有目录，删除记录时清理附件。
+- **多猫管理**：可创建第二只猫并切换当前猫；首页、记录、趋势、档案、提醒和数据均按当前猫隔离。
+- **发布加固**：adaptive 图标、Android 12 启动页、版本 1.0.0、正式 keystore 签名、release APK/AAB 构建。
 - 已适配 Flutter 3.50 的 `material_ui` / `cupertino_ui` 新包结构，`flutter analyze` 零问题。
 - Android Gradle 工程：Kotlin DSL、Manifest 权限、通知 Receiver、深浅色启动主题、自定义爪印启动图标。
 - 设计系统：奶油白 + 蜜桃粉主题，浅色/深色两套 `ThemeExtension` 设计令牌。
@@ -122,24 +126,42 @@ lib/
 - 趋势页统计只使用区间内真实记录：未称量、未测量和未知值不会按 0 参与图表。
 - 图片保存到应用私有目录，数据库只存相对路径；删除记录或附件时同步清理文件。
 - 提醒采用本地 inexact 调度，系统省电策略可能造成几分钟偏差；重启后由通知插件恢复。
-- 附件表使用多态 ownerType + ownerId，当前覆盖 7 类记录；删除业务记录后按 owner 清理附件。
+- 附件表使用多态 ownerType + ownerId，当前覆盖 8 类记录（含独立照片）；删除业务记录后按 owner 清理附件。
 - 时间戳存 UTC epoch milliseconds，日统计按设备本地日期边界。
-- 多猫：所有业务记录保留 `catId`，当前 UI 默认单猫。
+- 多猫：所有业务记录和档案均保留 `catId`，可从“我的 → 猫咪管理”切换或添加猫咪。
 
 ## 数据库说明
 
-- schema **v1**，基线脚本：[design/schema.sql](design/schema.sql)。
+- schema **v2**，基线脚本：[design/schema.sql](design/schema.sql)。
+- v2 新增 `medical_records`（病历）和 `photo_records`（独立照片）表；v1 数据库会自动迁移并保留数据。
 - 默认猫咪在 `main()` 首帧前创建；重复启动不会重复创建。
 - 时间戳存 UTC epoch milliseconds，生日存本地日期 `YYYY-MM-DD`。
 - 猫咪删除/归档策略：Repository 提供软归档；外键级联用于彻底删除时清理附属数据。
 - 新增 schema 版本时按 [migrations/README.md](lib/core/database/migrations/README.md) 补充 `runMigrations` 步骤。
 
-## 下一步（Sprint 6 — 测试与发布）
+## 发布前仍建议人工验收
 
-1. 补数据库升级、时区跨日、未知值与 0、备份恢复后的图片访问等验收测试。
-2. 低存储空间、附件删除失败与通知权限拒绝等异常场景验证。
-3. 正式签名、应用图标/启动页完善、Android 版本兼容检查。
-4. 独立照片记录、多宠物切换与病历管理作为后续增强。
+1. 在低存储空间真机上创建备份，确认错误提示且原数据不损坏。
+2. 用 Android 24/31/36 等不同版本设备检查启动页、通知权限和文件分享。
+3. 将正式 keystore 保存在安全位置；发布到应用商店前建议使用自己的上传密钥。
+4. 如需长期维护，补充真机上的通知重启恢复、图片恢复和大数据量回归。
+
+## 正式签名
+
+- 版本：`1.0.0+1`
+- keystore：`android/app/cat-diary-release.jks`
+- 签名配置：`android/key.properties`（已加入 `.gitignore`）
+- 证书：`CN=Cat Diary, OU=Personal, O=CatDiary, L=Shanghai, ST=Shanghai, C=CN`
+- Android 兼容：`minSdk 24` / `targetSdk 36` / `compileSdk 37`
+
+> 请立即备份 keystore 和 `key.properties`。丢失签名密钥后无法对已安装用户发布更新。不要把这两个文件提交到公开仓库；如果准备上架商店，建议使用自己的上传密钥重新签名。
+
+构建产物：
+
+```text
+build/app/outputs/flutter-apk/app-release.apk
+build/app/outputs/bundle/release/app-release.aab
+```
 
 ## 验证
 
@@ -148,19 +170,20 @@ lib/
 ```bash
 flutter pub get
 flutter analyze              # No issues found
-flutter test                 # 44 个测试通过（数据库/档案/记录/图片/趋势/提醒/导出/备份恢复/食物药品档案/布局）
-flutter build apk --debug    # build/app/outputs/flutter-apk/app-debug.apk
+flutter test                 # 56 个测试通过（数据库迁移/档案/8类记录/图片/趋势/提醒/导出/备份恢复/多猫/布局）
+flutter build apk --release  # build/app/outputs/flutter-apk/app-release.apk
+flutter build appbundle --release # build/app/outputs/bundle/release/app-release.aab
 ```
 
-Debug APK 已安装到 Android 模拟器并成功启动；已验证记录 CRUD、趋势、图片附件、提醒权限与系统闹钟调度、ZIP 备份生成与分享。备份恢复、食物档案和药品档案由自动化测试覆盖。
+Release APK 已通过 apksigner V2 校验；Debug APK 在模拟器上完成 v1→v2 数据库升级、记录、图片、趋势、提醒、备份与新增档案/多猫功能验证。
 
-数据库升级、图片恢复、时区跨日、空值与 0 的区分、删除附件、低存储空间需要按验收标准补集成测试。
+数据库升级、跨本地午夜、未知值与 0、备份恢复图片、附件文件缺失、通知权限拒绝和备份输出不可写均已有自动化测试；真实低存储和 Android 多版本仍需真机验收。
 
 ### 后续迭代更新目标
 
-接入自动喂食器和自动饮水器
-选择时间范围生成对应记录的PPt，方便就医
-食物档案方面支持扫描录入
-增加病历
-增加多只宠物管理
-
+1. 接入自动喂食器和自动饮水器
+2. 选择时间范围生成对应记录的就医 PPT/摘要
+3. 食物档案支持扫描/OCR 录入
+4. 更复杂的提醒规则与多设备同步（仍保持本地优先）
+5. 环境部分支持直接导入手机定位的天气情况 √
+6. 猫咪资料部分支持上传猫咪照片当头像，生日部分的清除生日删掉 √

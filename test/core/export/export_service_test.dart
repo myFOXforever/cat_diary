@@ -59,7 +59,7 @@ void main() {
 
   test('CSV 导出按数据表生成文件', () async {
     final files = await service.exportCsv();
-    expect(files, hasLength(13));
+    expect(files, hasLength(15));
     final weightFile = files.firstWhere(
       (file) => file.path.endsWith('weight_records.csv'),
     );

@@ -3,7 +3,9 @@ import 'package:cat_diary/app/theme/app_colors.dart';
 import 'package:cat_diary/app/theme/app_spacing.dart';
 import 'package:cat_diary/core/utils/app_dates.dart';
 import 'package:cat_diary/features/cats/domain/cat.dart';
+import 'package:cat_diary/features/cats/presentation/cat_switcher.dart';
 import 'package:cat_diary/features/cats/presentation/providers/cat_providers.dart';
+import 'package:cat_diary/features/cats/presentation/widgets/cat_avatar.dart';
 import 'package:cat_diary/shared/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,6 +21,12 @@ class ProfilePage extends ConsumerWidget {
     final cat = catAsync.value;
 
     final catalogItems = <_MenuEntry>[
+      _MenuEntry(
+        emoji: '🐈',
+        title: '猫咪管理',
+        subtitle: '当前 ${cat?.name ?? '我的猫咪'} · 切换或添加',
+        onTap: () => showCatSwitcherSheet(context),
+      ),
       _MenuEntry(
         emoji: '🐱',
         title: '猫咪资料',
@@ -36,6 +44,12 @@ class ProfilePage extends ConsumerWidget {
         title: '药品档案',
         subtitle: '常用药、剂量与用法',
         onTap: () => context.pushNamed(AppRouteNames.medicationCatalog),
+      ),
+      _MenuEntry(
+        emoji: '🏥',
+        title: '病历',
+        subtitle: '就诊、诊断与复诊记录',
+        onTap: () => context.pushNamed(AppRouteNames.medicalRecords),
       ),
     ];
 
@@ -55,7 +69,7 @@ class ProfilePage extends ConsumerWidget {
       _MenuEntry(
         emoji: '🐾',
         title: '关于猫咪日记',
-        subtitle: 'v0.1.0 · 本地优先',
+        subtitle: 'v1.0.0 · 本地优先',
         onTap: () => context.pushNamed(AppRouteNames.about),
       ),
     ];
@@ -160,18 +174,16 @@ class _ProfileCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
                 Container(
-                  width: 92,
-                  height: 92,
-                  alignment: Alignment.center,
+                  padding: const EdgeInsets.all(3),
                   decoration: BoxDecoration(
-                    color: colors.surface.withValues(alpha: 0.72),
+                    color: colors.surface.withValues(alpha: 0.9),
                     shape: BoxShape.circle,
-                    border: Border.all(
-                      color: colors.surface.withValues(alpha: 0.9),
-                      width: 3,
-                    ),
                   ),
-                  child: const Text('🐱', style: TextStyle(fontSize: 48)),
+                  child: CatAvatar(
+                    avatarPath: cat?.avatarPath,
+                    size: 86,
+                    background: colors.surface.withValues(alpha: 0.72),
+                  ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(

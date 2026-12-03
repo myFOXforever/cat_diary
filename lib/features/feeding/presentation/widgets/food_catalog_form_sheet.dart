@@ -38,6 +38,7 @@ class _FoodCatalogFormSheetState extends ConsumerState<FoodCatalogFormSheet> {
   late final TextEditingController _memoController;
 
   late FoodType _foodType;
+  late bool _packageInKg;
   bool _saving = false;
 
   bool get _isEditing => widget.item != null;
@@ -47,13 +48,18 @@ class _FoodCatalogFormSheetState extends ConsumerState<FoodCatalogFormSheet> {
     super.initState();
     final item = widget.item;
     _foodType = item?.foodType ?? FoodType.dryFood;
+    final packageSizeG = item?.packageSizeG;
+    _packageInKg = packageSizeG != null && packageSizeG >= 1000;
     _nameController = TextEditingController(text: item?.name ?? '');
     _brandController = TextEditingController(text: item?.brand ?? '');
     _flavorController = TextEditingController(text: item?.flavor ?? '');
     _packageController = TextEditingController(
-      text: item?.packageSizeG == null
+      text: packageSizeG == null
           ? ''
-          : formatRecordNumber(item!.packageSizeG),
+          : formatRecordNumber(
+              _packageInKg ? packageSizeG / 1000 : packageSizeG,
+              digits: _packageInKg ? 4 : 3,
+            ),
     );
     _memoController = TextEditingController(text: item?.memo ?? '');
   }
@@ -68,16 +74,43 @@ class _FoodCatalogFormSheetState extends ConsumerState<FoodCatalogFormSheet> {
     super.dispose();
   }
 
+  void _setPackageUnit(bool inKg) {
+    if (_packageInKg == inKg) {
+      return;
+    }
+    final current = parseRecordNumber(_packageController.text);
+    final grams = current == null
+        ? null
+        : _packageInKg
+        ? current * 1000
+        : current;
+    setState(() {
+      _packageInKg = inKg;
+      if (grams != null) {
+        _packageController.text = formatRecordNumber(
+          inKg ? grams / 1000 : grams,
+          digits: inKg ? 4 : 3,
+        );
+      }
+    });
+  }
+
   Future<void> _save() async {
     if (_saving || _formKey.currentState?.validate() != true) {
       return;
     }
+    final packageValue = parseRecordNumber(_packageController.text);
+    final packageSizeG = packageValue == null
+        ? null
+        : _packageInKg
+        ? packageValue * 1000
+        : packageValue;
     final draft = FoodCatalogDraft(
       foodType: _foodType,
       name: _nameController.text,
       brand: _brandController.text,
       flavor: _flavorController.text,
-      packageSizeG: parseRecordNumber(_packageController.text),
+      packageSizeG: packageSizeG,
       memo: _memoController.text,
     );
 
@@ -228,13 +261,39 @@ class _FoodCatalogFormSheetState extends ConsumerState<FoodCatalogFormSheet> {
           ),
           const SizedBox(height: 16),
           AppTextField(
+            key: const Key('food-catalog-package-field'),
             label: '包装规格（选填）',
             controller: _packageController,
-            hint: '例如：400',
-            suffixText: 'g',
+            hint: _packageInKg ? '例如：1.5' : '例如：400',
+            suffixText: _packageInKg ? 'kg' : 'g',
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             textInputAction: TextInputAction.next,
             validator: validateOptionalNonNegative,
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: <Widget>[
+              Text(
+                '单位',
+                style: textTheme.bodySmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(width: 10),
+              AppChoiceChip(
+                key: const ValueKey<String>('food-package-unit-g'),
+                label: 'g',
+                selected: !_packageInKg,
+                onSelected: () => _setPackageUnit(false),
+              ),
+              const SizedBox(width: 8),
+              AppChoiceChip(
+                key: const ValueKey<String>('food-package-unit-kg'),
+                label: 'kg',
+                selected: _packageInKg,
+                onSelected: () => _setPackageUnit(true),
+              ),
+            ],
           ),
           const SizedBox(height: 16),
           AppTextField(

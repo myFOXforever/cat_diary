@@ -10,11 +10,34 @@ final catRepositoryProvider = Provider<CatRepository>((ref) {
   return DriftCatRepository(CatDao(database));
 });
 
-/// 当前展示的猫咪。第一版固定取最早创建、未归档的一只。
-final primaryCatProvider = StreamProvider<Cat?>((ref) {
-  return ref.watch(catRepositoryProvider).watchPrimaryCat();
-});
+final selectedCatIdProvider = NotifierProvider<SelectedCatController, int?>(
+  SelectedCatController.new,
+);
+
+class SelectedCatController extends Notifier<int?> {
+  @override
+  int? build() => null;
+
+  void select(int? catId) => state = catId;
+}
 
 final activeCatsProvider = StreamProvider<List<Cat>>((ref) {
   return ref.watch(catRepositoryProvider).watchActiveCats();
+});
+
+/// 当前展示的猫咪。未显式选择时回退到最早创建、未归档的一只。
+final primaryCatProvider = Provider<AsyncValue<Cat?>>((ref) {
+  final cats = ref.watch(activeCatsProvider);
+  final selectedId = ref.watch(selectedCatIdProvider);
+  return cats.whenData((list) {
+    if (list.isEmpty) {
+      return null;
+    }
+    for (final cat in list) {
+      if (cat.id == selectedId) {
+        return cat;
+      }
+    }
+    return list.first;
+  });
 });

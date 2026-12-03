@@ -7,12 +7,15 @@ import 'package:cat_diary/core/database/daos/mood_dao.dart';
 import 'package:cat_diary/core/database/daos/water_dao.dart';
 import 'package:cat_diary/core/database/daos/weight_dao.dart';
 import 'package:cat_diary/core/database/database_providers.dart';
+import 'package:cat_diary/features/environment/data/weather_service.dart';
+import 'package:cat_diary/features/environment/domain/weather_snapshot.dart';
 import 'package:cat_diary/features/feeding/data/drift_feeding_repository.dart';
 import 'package:cat_diary/features/feeding/domain/feeding_record.dart';
 import 'package:cat_diary/features/litter/data/drift_litter_repository.dart';
 import 'package:cat_diary/features/litter/domain/litter_record.dart';
 import 'package:cat_diary/features/mood/data/drift_mood_repository.dart';
 import 'package:cat_diary/features/mood/domain/mood_record.dart';
+import 'package:cat_diary/features/records/presentation/providers/record_providers.dart';
 import 'package:cat_diary/features/records/presentation/quick_record_sheet.dart';
 import 'package:cat_diary/features/water/data/drift_water_repository.dart';
 import 'package:cat_diary/features/water/domain/water_record.dart';
@@ -338,4 +341,80 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1));
     await database.close();
   });
+
+  testWidgets('环境记录可以通过定位导入天气', (tester) async {
+    final database = await createTestDatabase();
+    appRouter.go(AppRoutes.home);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(database),
+          weatherServiceProvider.overrideWithValue(const _FakeWeatherService()),
+        ],
+        child: const CatDiaryApp(),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    await tester.tap(find.byTooltip('添加记录'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(QuickRecordSheet),
+        matching: find.text('环境'),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('新增环境'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('environment-weather-button')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    final temperature = tester.widget<TextField>(
+      find.descendant(
+        of: find.byKey(const Key('environment-temperature-field')),
+        matching: find.byType(TextField),
+      ),
+    );
+    final humidity = tester.widget<TextField>(
+      find.descendant(
+        of: find.byKey(const Key('environment-humidity-field')),
+        matching: find.byType(TextField),
+      ),
+    );
+    expect(temperature.controller!.text, '12.5');
+    expect(humidity.controller!.text, '48');
+
+    await tester.tap(find.byKey(const Key('record-save-button')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 800));
+
+    final rows = await database.select(database.environmentRecords).get();
+    expect(rows, hasLength(1));
+    expect(rows.single.temperatureC, 12.5);
+    expect(rows.single.humidityPct, 48);
+    expect(rows.single.source, 'WEATHER');
+
+    await tester.pump(const Duration(seconds: 5));
+    appRouter.go(AppRoutes.home);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1));
+    await database.close();
+  });
+}
+
+class _FakeWeatherService implements WeatherService {
+  const _FakeWeatherService();
+
+  @override
+  Future<WeatherSnapshot> currentWeather() async {
+    return const WeatherSnapshot(temperatureC: 12.5, humidityPct: 48);
+  }
 }
