@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="390" height="844" fill="#FFF9F3"/>
+<text x="22" y="47" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#51443D">🐾 猫咪日记</text>
+<circle cx="345" cy="34" r="23" fill="#FFE5D8"/><text x="331" y="44" font-size="27">🐱</text>
+<text x="22" y="91" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#51443D">健康趋势</text>
+<text x="22" y="113" font-family="Arial, sans-serif" font-size="11" fill="#A49489">用变化了解日常</text>
+
+<rect x="16" y="140" width="358" height="200" rx="18" fill="#FFFFFF" stroke="#F1E7DF"/><text x="31" y="170" font-size="15" font-weight="700" fill="#51443D">⚖️ 体重变化</text><text x="31" y="194" font-size="11" fill="#A49489">最近一次 3.9 kg</text>
+<path d="M35 292 L82 274 L128 281 L174 246 L220 255 L266 225 L312 232 L354 207" fill="none" stroke="#ED9D81" stroke-width="3" stroke-linecap="round"/><path d="M35 292 L82 274 L128 281 L174 246 L220 255 L266 225 L312 232 L354 207 L354 315 L35 315Z" fill="#FFE5DA" opacity=".7"/>
+<rect x="16" y="357" width="358" height="145" rx="18" fill="#FFFFFF" stroke="#F1E7DF"/><text x="31" y="387" font-size="15" font-weight="700" fill="#51443D">🍚 每日饮食</text><text x="31" y="424" font-size="25" font-weight="700" fill="#51443D">— <tspan font-size="12" fill="#A49489">g / 日</tspan></text><rect x="31" y="449" width="326" height="9" rx="5" fill="#F7EEE8"/><rect x="31" y="449" width="180" height="9" rx="5" fill="#F3AD91"/><text x="31" y="480" font-size="10" fill="#A49489">积累真实记录后生成每日统计</text>
+<rect x="16" y="519" width="358" height="145" rx="18" fill="#FFFFFF" stroke="#F1E7DF"/><text x="31" y="550" font-size="15" font-weight="700" fill="#51443D">💧 饮水与排泄</text><text x="31" y="590" font-size="11" fill="#A49489">饮水、排尿、排便趋势将分别展示</text><text x="31" y="620" font-size="11" fill="#A49489">缺少记录的日期显示为空，不当作 0</text>
+
+<rect x="0" y="772" width="390" height="72" fill="#FFFEFC" stroke="#F1E7DF"/>
+<g font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#A49489">
+<text x="48" y="805" font-size="22">⌂</text><text x="48" y="824">首页</text>
+<text x="145" y="805" font-size="22">▤</text><text x="145" y="824">记录</text>
+<text x="244" y="805" font-size="22">⌁</text><text x="244" y="824">趋势</text>
+<text x="342" y="805" font-size="22">♙</text><text x="342" y="824">我的</text></g></svg>

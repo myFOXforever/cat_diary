@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>猫咪日记 Cat Diary - UI Prototype</title>
+<style>
+:root{--bg:#fff9f3;--paper:#fff;--ink:#51443d;--muted:#a49489;--peach:#ffb59f;--peach2:#ffe4da;--orange:#f5a66f;--yellow:#ffe9ae;--green:#cfe4d1;--line:#f1e7df;--pink:#f7d7d7;--shadow:0 8px 24px #73513a12}
+*{box-sizing:border-box}body{margin:0;background:#f4eee8;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{width:min(100%,430px);min-height:100vh;margin:auto;background:var(--bg);position:relative;padding-bottom:88px;box-shadow:0 0 45px #4a332414}
+.top{padding:22px 20px 12px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:23px;font-weight:850;letter-spacing:.3px}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.avatar{width:48px;height:48px;border-radius:17px;background:#ffe5d8;display:grid;place-items:center;font-size:29px}
+main{padding:0 16px}.hello{display:flex;align-items:center;justify-content:space-between;margin:8px 4px 15px}
+h2{font-size:18px;margin:0 0 3px}p{margin:0}.muted{color:var(--muted);font-size:12px}
+.datebar{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);padding:11px 13px;border-radius:17px;margin-bottom:13px;font-weight:700}
+.hero{background:linear-gradient(120deg,#ffe0d4,#ffefdb);border-radius:23px;padding:17px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;margin-bottom:13px}
+.hero h2{font-size:19px}.hero p{font-size:12px;color:#8c6c5d;margin-top:5px}.mascot{font-size:65px;filter:drop-shadow(0 5px 3px #9b6b3520)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:17px 3px 10px}.section-title b{font-size:15px}.link{color:#d78367;font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:var(--shadow);min-height:91px}
+.stat .ico{font-size:19px}.stat .label{font-size:11px;color:var(--muted);margin-top:5px}.stat strong{font-size:20px;display:inline-block;margin-top:1px}.unit{font-size:11px;color:var(--muted);margin-left:3px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.qbtn{background:#fff;border:1px solid var(--line);border-radius:17px;padding:12px 3px 10px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px}
+.qbtn .bubble{width:38px;height:38px;border-radius:14px;display:grid;place-items:center;font-size:20px}
+.timeline{background:#fff;border:1px solid var(--line);border-radius:19px;padding:14px;margin:8px 0 15px}
+.event{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f5eee9}.event:last-child{border:0}.time{font-size:11px;color:var(--muted);width:42px;padding-top:3px}.event-icon{width:31px;height:31px;border-radius:11px;background:#fff0e9;display:grid;place-items:center}.event b{font-size:13px}.event small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.nav{position:fixed;bottom:0;width:min(100%,430px);height:75px;background:#fffdfb;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 9px 12px;z-index:5}
+.nav button{background:none;color:#b3a69d;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px}.nav button span{font-size:21px}.nav button.active{color:#df8d73;font-weight:800}
+.page{display:none}.page.active{display:block}
+.panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:14px;margin-bottom:11px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.pill{border-radius:99px;background:#fff0e9;color:#cb816b;padding:5px 9px;font-size:11px}
+.filters{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}.chip{white-space:nowrap;background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:99px;font-size:12px;color:var(--muted)}.chip.on{background:#ffe6dc;color:#b86e58;border-color:#ffe6dc}
+.chart{height:150px;background:linear-gradient(#fff,#fffaf6);border-radius:15px;position:relative;overflow:hidden;padding:12px}.chart svg{width:100%;height:100%}
+.bar{height:9px;background:#f7eee8;border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:9px;background:#f3ad91}
+.profile-head{background:linear-gradient(120deg,#ffe8dd,#fff0ce);border-radius:22px;padding:18px;text-align:center;margin:8px 0 14px}.bigcat{font-size:72px}.profile-head h2{font-size:20px}
+.menuitem{display:flex;justify-content:space-between;padding:14px 2px;border-bottom:1px solid #f4ece6;font-size:13px}.menuitem:last-child{border:0}
+.fab{position:fixed;bottom:91px;right:max(calc((100vw - 430px)/2 + 18px),18px);width:54px;height:54px;border-radius:19px;background:#ef9f83;color:white;font-size:28px;box-shadow:0 7px 18px #d78e7040;z-index:4}
+.modal-back{display:none;position:fixed;inset:0;background:#30251f66;z-index:10;align-items:flex-end;justify-content:center}.modal-back.show{display:flex}
+.modal{width:min(100%,430px);background:#fffaf6;border-radius:25px 25px 0 0;padding:20px 18px 30px;max-height:88vh;overflow:auto}
+.modal h2{margin-bottom:14px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:#8d7d73;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #eee0d7;background:white;border-radius:12px;padding:11px;color:var(--ink);outline:none}.field textarea{min-height:65px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.type{padding:11px 4px;border:1px solid var(--line);border-radius:13px;background:white;font-size:12px}.type.sel{background:#ffe6dc;border-color:#f4b39d;color:#b66d57}
+.primary{background:#ed9d81;color:white;padding:13px;border-radius:14px;width:100%;font-weight:800;margin-top:8px}.secondary{background:#fff0e9;color:#b76f59;padding:10px;border-radius:12px}
+.empty{padding:23px;text-align:center;color:var(--muted);font-size:12px}
+@media(min-width:600px){.app{margin:25px auto;border-radius:28px;overflow:hidden;min-height:calc(100vh - 50px)}.nav{bottom:25px;border-radius:0 0 28px 28px}}
+</style></head>
+<body><div class="app">
+<header class="top"><div><div class="brand">🐾 猫咪日记</div><div class="sub">把每天的小幸福，好好记下来</div></div><div class="avatar">🐱</div></header>
+<main>
+<section id="home" class="page active">
+<div class="hello"><div><h2>今天也要元气满满！</h2><p class="muted">和小猫一起度过美好的一天</p></div><span>☀️</span></div>
+<div class="datebar"><button onclick="shiftDate(-1)">‹</button><span id="dateText">2026年12月1日 · 星期二</span><button onclick="shiftDate(1)">›</button></div>
+<div class="hero"><div><h2>今天过得怎么样？</h2><p>记下吃饭、喝水和每个可爱瞬间</p><button class="secondary" style="margin-top:12px" onclick="openModal('daily')">填写今日状态　›</button></div><div class="mascot">🐈</div></div>
+<div class="section-title"><b>今日小档案</b><span class="link" onclick="switchPage('records')">查看全部 ›</span></div>
+<div class="stats">
+<div class="stat"><div class="ico">🍚</div><div class="label">猫粮投放量</div><strong id="foodTotal">0</strong><span class="unit">g</span></div>
+<div class="stat"><div class="ico">💧</div><div class="label">主动饮水</div><strong id="waterTotal">待记录</strong><span class="unit" id="waterUnit"></span></div>
+<div class="stat"><div class="ico">🚽</div><div class="label">排尿 / 排便</div><strong id="litterTotal">0 / 0</strong><span class="unit">次</span></div>
+<div class="stat"><div class="ico">⚖️</div><div class="label">最近体重</div><strong>3.9</strong><span class="unit">kg</span></div>
+</div>
+<div class="section-title"><b>快速记录</b><span class="muted">轻轻一点就能记</span></div>
+<div class="quick">
+<button class="qbtn" onclick="openModal('food')"><span class="bubble" style="background:#ffede4">🍗</span>饮食</button>
+<button class="qbtn" onclick="openModal('water')"><span class="bubble" style="background:#e6f4f5">💧</span>饮水</button>
+<button class="qbtn" onclick="openModal('litter')"><span class="bubble" style="background:#f3eaf8">🐾</span>排泄</button>
+<button class="qbtn" onclick="openModal('weight')"><span class="bubble" style="background:#fff2cf">⚖️</span>体重</button>
+<button class="qbtn" onclick="openModal('medicine')"><span class="bubble" style="background:#eaf3e8">💊</span>用药</button>
+<button class="qbtn" onclick="openModal('mood')"><span class="bubble" style="background:#ffedf0">🥰</span>状态</button>
+<button class="qbtn" onclick="openModal('environment')"><span class="bubble" style="background:#eaf0fb">🌡️</span>环境</button>
+<button class="qbtn" onclick="openModal('photo')"><span class="bubble" style="background:#f5eddf">📷</span>照片</button>
+</div>
+<div class="section-title"><b>今天的时间轴</b><span class="link" onclick="switchPage('records')">更多记录 ›</span></div>
+<div class="timeline" id="timeline"><div class="empty">🌷 今天还没有记录<br>从上面的快捷入口开始吧</div></div>
+</section>
+<section id="records" class="page">
+<div class="section-title"><b>日常记录</b><span class="muted">按时间整理每个瞬间</span></div>
+<div class="datebar"><button onclick="shiftDate(-1)">‹</button><span id="dateText2">2026年12月1日</span><button onclick="shiftDate(1)">›</button></div>
+<div class="filters"><button class="chip on" onclick="filterRecords('all',this)">全部</button><button class="chip" onclick="filterRecords('food',this)">饮食</button><button class="chip" onclick="filterRecords('water',this)">饮水</button><button class="chip" onclick="filterRecords('litter',this)">排泄</button><button class="chip" onclick="filterRecords('weight',this)">体重</button><button class="chip" onclick="filterRecords('medicine',this)">用药</button></div>
+<div id="recordList" class="timeline"><div class="empty">还没有历史记录</div></div>
+</section>
+<section id="trends" class="page">
+<div class="section-title"><b>健康趋势</b><span class="muted">用变化了解日常</span></div>
+<div class="filters"><button class="chip on">近7天</button><button class="chip">近30天</button><button class="chip">近90天</button><button class="chip">全部</button></div>
+<div class="panel"><div class="row"><b>⚖️ 体重变化</b><span class="pill">最近 3.9 kg</span></div><div class="chart"><svg viewBox="0 0 320 120" preserveAspectRatio="none"><path d="M0 90 L45 77 L90 82 L135 55 L180 63 L225 42 L270 48 L320 25" fill="none" stroke="#ed9d81" stroke-width="3" stroke-linecap="round"/><path d="M0 90 L45 77 L90 82 L135 55 L180 63 L225 42 L270 48 L320 25 L320 120 L0 120Z" fill="#ffe5da" opacity=".7"/></svg></div><p class="muted">示意曲线：正式版只根据真实称重数据绘制。</p></div>
+<div class="panel"><div class="row"><b>🍚 每日饮食</b><span class="muted">猫粮投放量</span></div><h2 style="font-size:25px;margin-top:10px">— <small class="muted">g / 日</small></h2><div class="bar"><i style="width:65%"></i></div><p class="muted" style="margin-top:8px">记录充足后生成日均、最高和最低值。</p></div>
+<div class="panel"><div class="row"><b>💧 饮水趋势</b><span class="muted">主动饮水 ml</span></div><div class="empty">积累记录后显示饮水变化</div></div>
+<div class="panel"><div class="row"><b>🚽 排泄统计</b><span class="muted">次数与状态</span></div><div class="empty">可按日期查看排尿、排便次数和异常标记</div></div>
+</section>
+<section id="profile" class="page">
+<div class="profile-head"><div class="bigcat">🐱</div><h2>小橘</h2><p class="muted">我的小可爱 · 猫咪档案</p><div style="margin-top:10px"><span class="pill">体重 3.9 kg</span> <span class="pill">生日待填写</span></div></div>
+<div class="panel"><b>🐾 猫咪资料</b><div class="menuitem">名字 <span>小橘　›</span></div><div class="menuitem">性别 / 品种 <span>待完善　›</span></div><div class="menuitem">生日 / 绝育情况 <span>待完善　›</span></div><div class="menuitem">添加另一只猫 <span>＋　›</span></div></div>
+<div class="panel"><b>⚙️ 数据与设置</b><div class="menuitem">食物档案 <span>管理　›</span></div><div class="menuitem">药品档案 <span>管理　›</span></div><div class="menuitem">提醒设置 <span>管理　›</span></div><div class="menuitem">导出 Excel / PDF <span>›</span></div><div class="menuitem">本地备份与恢复 <span>›</span></div><div class="menuitem">关于猫咪日记 <span>v0.1 原型　›</span></div></div>
+</section>
+</main>
+<button class="fab" onclick="openModal('choose')" aria-label="添加记录">＋</button>
+<nav class="nav"><button class="active" onclick="switchPage('home',this)"><span>⌂</span>首页</button><button onclick="switchPage('records',this)"><span>▤</span>记录</button><button onclick="switchPage('trends',this)"><span>⌁</span>趋势</button><button onclick="switchPage('profile',this)"><span>♙</span>我的</button></nav>
+</div>
+<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="row"><h2 id="modalTitle">添加记录</h2><button onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+let entries=[], currentType='food', selectedFood='猫粮', dateOffset=0;
+const meta={food:['🍗','饮食记录'],water:['💧','饮水记录'],litter:['🚽','排泄记录'],weight:['⚖️','体重记录'],medicine:['💊','用药记录'],mood:['🥰','精神状态'],environment:['🌡️','室内环境'],photo:['📷','图片记录'],daily:['📝','今日状态']};
+function switchPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else{let i=['home','records','trends','profile'].indexOf(id);document.querySelectorAll('.nav button')[i].classList.add('active')}}
+function dateLabel(){let d=new Date(2026,11,1+dateOffset);return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 · 星期${'日一二三四五六'[d.getDay()]}`}
+function shiftDate(n){dateOffset+=n;document.getElementById('dateText').textContent=dateLabel();document.getElementById('dateText2').textContent=dateLabel().split(' ·')[0];render()}
+function openModal(type){currentType=type;if(type==='choose'){document.getElementById('modalTitle').textContent='想记录什么？';document.getElementById('modalBody').innerHTML='<div class="types">'+Object.keys(meta).map(k=>`<button class="type" onclick="openModal('${k}')">${meta[k][0]}<br>${meta[k][1]}</button>`).join('')+'</div>';document.getElementById('modalBack').classList.add('show');return}
+document.getElementById('modalTitle').textContent=meta[type]?.[1]||'添加记录';
+let common=`<div class="field"><label>记录时间</label><input id="time" type="datetime-local" value="2026-12-01T18:30"></div><div class="field"><label>备注（选填）</label><textarea id="note" placeholder="记录一点观察到的情况…"></textarea></div>`;
+let body='';
+if(type==='food')body=`<div class="field"><label>食物类型</label><div class="types">${['猫粮','猫条','罐头','餐包','冻干','其他'].map(x=>`<button class="type ${x===selectedFood?'sel':''}" onclick="selectedFood='${x}';openModal('food')">${x}</button>`).join('')}</div></div><div class="field"><label>品牌 / 食品名称</label><input id="name" placeholder="例如：日常主粮"></div><div class="field"><label>投放量（g）</label><input id="amount" type="number" step=".1" placeholder="例如：40"></div><div class="field"><label>剩余量（g，可选）</label><input id="left" type="number" step=".1" placeholder="不知道可留空"></div>`;
+if(type==='water')body=`<div class="field"><label>饮水量（ml）</label><input id="amount" type="number" step="1" placeholder="例如：35"></div><div class="field"><label>饮水来源</label><select id="source"><option>主动饮水</option><option>湿粮摄水</option><option>其他</option></select></div>`;
+if(type==='litter')body=`<div class="field"><label>排泄类型</label><div class="types"><button class="type sel" id="urine" onclick="pickLitter('URINE')">💧 小便</button><button class="type" id="stool" onclick="pickLitter('STOOL')">💩 大便</button></div><input type="hidden" id="litterType" value="URINE"></div><div class="field"><label>情况 / 形态</label><select id="detail"><option>正常</option><option>偏少</option><option>偏多</option><option>偏硬</option><option>偏软</option><option>糊状</option><option>水样</option><option>其他 / 不确定</option></select></div><div class="field"><label>颜色 / 其他观察</label><input id="color" placeholder="例如：淡黄色、棕色"></div><div class="field"><label>图片（原型演示）</label><input type="file" accept="image/*" multiple></div>`;
+if(type==='weight')body=`<div class="field"><label>体重（kg）</label><input id="amount" type="number" step=".01" placeholder="例如：3.90"></div>`;
+if(type==='medicine')body=`<div class="field"><label>药品名称</label><input id="name" placeholder="药品名称"></div><div class="field"><label>剂量</label><input id="amount" placeholder="例如：半片 / 0.5 ml"></div><div class="field"><label>是否已完成</label><select id="done"><option>已完成</option><option>未完成</option></select></div>`;
+if(type==='mood')body=`<div class="field"><label>精神状态</label><select id="detail"><option>正常</option><option>非常活跃</option><option>比较活跃</option><option>比平时差</option><option>精神很差</option></select></div><div class="field"><label>食欲</label><select id="appetite"><option>正常</option><option>增加</option><option>下降</option><option>拒食</option></select></div><div class="field"><label>异常表现</label><input id="name" placeholder="可不填"></div>`;
+if(type==='environment')body=`<div class="field"><label>室内温度（℃）</label><input id="temp" type="number" step=".1" placeholder="例如：24"></div><div class="field"><label>室内湿度（%）</label><input id="humidity" type="number" step="1" placeholder="例如：55"></div>`;
+if(type==='photo')body=`<div class="field"><label>选择图片</label><input type="file" accept="image/*" multiple></div><div class="field"><label>图片说明</label><input id="name" placeholder="例如：今天的便便情况"></div>`;
+if(type==='daily')body=`<div class="field"><label>今日整体精神</label><select id="detail"><option>正常</option><option>非常活跃</option><option>比平时差</option><option>精神很差</option></select></div><div class="field"><label>今日备注</label><textarea id="note" placeholder="食欲、活动、异常表现等"></textarea></div>`;
+document.getElementById('modalBody').innerHTML=body+common+`<button class="primary" onclick="saveEntry()">保存这条记录</button>`;document.getElementById('modalBack').classList.add('show')}
+function pickLitter(v){document.getElementById('litterType').value=v;document.getElementById('urine').classList.toggle('sel',v==='URINE');document.getElementById('stool').classList.toggle('sel',v==='STOOL')}
+function closeModal(){document.getElementById('modalBack').classList.remove('show')}
+function saveEntry(){let val=id=>document.getElementById(id)?.value||'';let e={type:currentType,time:val('time')||'2026-12-01T18:30',note:val('note'),name:val('name'),amount:val('amount'),left:val('left'),food:selectedFood,source:val('source'),litterType:val('litterType'),detail:val('detail'),color:val('color'),done:val('done'),temp:val('temp'),humidity:val('humidity'),appetite:val('appetite')};entries.unshift(e);closeModal();render()}
+function render(){let today=entries;let food=today.filter(e=>e.type==='food').reduce((s,e)=>s+(+e.amount||0),0);let water=today.filter(e=>e.type==='water').reduce((s,e)=>s+(+e.amount||0),0);let u=today.filter(e=>e.type==='litter'&&e.litterType==='URINE').length,s=today.filter(e=>e.type==='litter'&&e.litterType==='STOOL').length;document.getElementById('foodTotal').textContent=food.toFixed(1).replace(/\.0$/,'');document.getElementById('waterTotal').textContent=today.some(e=>e.type==='water')?water:'待记录';document.getElementById('waterUnit').textContent=today.some(e=>e.type==='water')?'ml':'';document.getElementById('litterTotal').textContent=u+' / '+s;
+let html=today.slice().sort((a,b)=>b.time.localeCompare(a.time)).map(e=>{let m=meta[e.type]||['📝','记录'];let desc=e.type==='food'?`${e.food} ${e.amount||'—'}g${e.left?` · 剩余 ${e.left}g`:''}`:e.type==='water'?`${e.amount||'—'}ml · ${e.source||'饮水'}`:e.type==='litter'?`${e.litterType==='URINE'?'小便':'大便'} · ${e.detail||''}`:e.type==='weight'?`${e.amount||'—'}kg`:e.type==='environment'?`${e.temp||'—'}℃ · 湿度 ${e.humidity||'—'}%`:e.name||e.detail||m[1];return `<div class="event"><div class="time">${(e.time.split('T')[1]||'').slice(0,5)}</div><div class="event-icon">${m[0]}</div><div><b>${m[1]}</b><small>${desc}${e.note?' · '+e.note:''}</small></div></div>`}).join('')||'<div class="empty">🌷 今天还没有记录<br>从首页快捷入口开始吧</div>';document.getElementById('timeline').innerHTML=html;document.getElementById('recordList').innerHTML=html}
+function filterRecords(type,btn){document.querySelectorAll('.filters .chip').forEach(x=>x.classList.remove('on'));btn.classList.add('on');let list=type==='all'?entries:entries.filter(e=>e.type===type);document.getElementById('recordList').innerHTML=list.map(e=>`<div class="event"><div class="time">${(e.time.split('T')[1]||'').slice(0,5)}</div><div class="event-icon">${meta[e.type][0]}</div><div><b>${meta[e.type][1]}</b><small>${e.name||e.food||e.detail||e.amount||''}</small></div></div>`).join('')||'<div class="empty">暂无该类型记录</div>'}
+</script></body></html>

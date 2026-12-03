@@ -1,0 +1,51 @@
+name: cat_diary
+description: "猫咪日记：本地优先的猫咪日常记录应用。"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Flutter 3.47+ 的 Material / Cupertino 独立包
+  material_ui: ^1.12.0
+  cupertino_ui: ^1.1.7
+
+  # 状态管理与路由
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.1.5
+  intl: ^0.20.3
+
+  # 数据、媒体（Sprint 1–3 接入）
+  drift: ^2.35.4
+  drift_flutter: ^0.3.1
+  image_picker: ^1.2.4
+  path_provider: ^2.1.6
+  path: ^1.9.1
+
+  # 图表、提醒、导出与备份（Sprint 4–5 接入）
+  fl_chart: ^1.3.2
+  flutter_local_notifications: ^23.0.3
+  timezone: ^0.11.2
+  csv: ^8.0.0
+  pdf: ^3.13.1
+  printing: ^5.15.1
+  archive: ^4.7.1
+  share_plus: ^13.3.1
+  file_picker: ^13.4.1
+  flutter_timezone: ^5.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.17.1
+  drift_dev: ^2.35.3
+
+flutter:
+  uses-material-design: true

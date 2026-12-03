@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="390" height="844" fill="#FFF9F3"/>
+<text x="22" y="47" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#51443D">🐾 猫咪日记</text>
+<circle cx="345" cy="34" r="23" fill="#FFE5D8"/><text x="331" y="44" font-size="27">🐱</text>
+<text x="22" y="91" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#51443D">我的小猫</text>
+<text x="22" y="113" font-family="Arial, sans-serif" font-size="11" fill="#A49489">档案、提醒与数据管理</text>
+
+<rect x="16" y="137" width="358" height="205" rx="22" fill="#FFE8DD"/><text x="161" y="220" font-size="76">🐱</text><text x="195" y="270" text-anchor="middle" font-size="20" font-weight="700" fill="#51443D">小橘</text><text x="195" y="293" text-anchor="middle" font-size="11" fill="#A49489">我的小可爱 · 猫咪档案</text><rect x="140" y="307" width="110" height="23" rx="12" fill="#FFF7F0"/><text x="195" y="323" text-anchor="middle" font-size="10" fill="#B8755F">体重 3.9 kg</text>
+<rect x="16" y="360" width="358" height="175" rx="18" fill="#FFFFFF" stroke="#F1E7DF"/><text x="31" y="389" font-size="14" font-weight="700" fill="#51443D">🐾 猫咪资料</text>
+<text x="31" y="422" font-size="11" fill="#6E6058">名字　　　　　　　　　　 小橘　›</text><path d="M31 430 H357" stroke="#F4ECE6"/><text x="31" y="449" font-size="11" fill="#6E6058">性别 / 品种　　　　　　 待完善　›</text><path d="M31 457 H357" stroke="#F4ECE6"/><text x="31" y="476" font-size="11" fill="#6E6058">生日 / 绝育情况　　　　 待完善　›</text><path d="M31 484 H357" stroke="#F4ECE6"/><text x="31" y="503" font-size="11" fill="#6E6058">添加另一只猫　　　　　　 ＋　›</text><path d="M31 511 H357" stroke="#F4ECE6"/><rect x="16" y="550" width="358" height="190" rx="18" fill="#FFFFFF" stroke="#F1E7DF"/><text x="31" y="580" font-size="14" font-weight="700" fill="#51443D">⚙️ 数据与设置</text><text x="31" y="614" font-size="11" fill="#6E6058">食物档案　　　　　　　　 管理　›</text><text x="31" y="643" font-size="11" fill="#6E6058">药品档案　　　　　　　　 管理　›</text><text x="31" y="672" font-size="11" fill="#6E6058">提醒设置　　　　　　　　 管理　›</text><text x="31" y="701" font-size="11" fill="#6E6058">本地备份与恢复　　　　　　 ›</text>
+<rect x="0" y="772" width="390" height="72" fill="#FFFEFC" stroke="#F1E7DF"/>
+<g font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#A49489">
+<text x="48" y="805" font-size="22">⌂</text><text x="48" y="824">首页</text>
+<text x="145" y="805" font-size="22">▤</text><text x="145" y="824">记录</text>
+<text x="244" y="805" font-size="22">⌁</text><text x="244" y="824">趋势</text>
+<text x="342" y="805" font-size="22">♙</text><text x="342" y="824">我的</text></g></svg>
